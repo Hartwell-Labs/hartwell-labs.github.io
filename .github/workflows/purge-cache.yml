@@ -32,10 +32,11 @@ jobs:
           echo "zone: $zone"
 
           files=$(printf '%s\n' $URLS | python3 -c 'import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
-          echo "purging: $files"
+          if [ "$URLS" = "ALL" ]; then body='{"purge_everything":true}'; else body="{\"files\":$files}"; fi
+          echo "purging: $body"
           curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/$zone/purge_cache" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "content-type: application/json" \
-            --data "{\"files\":$files}" | tee /tmp/purge.json
+            --data "$body" | tee /tmp/purge.json
           python3 -c 'import json; d=json.load(open("/tmp/purge.json")); print("success:", d.get("success"), d.get("errors"))'
           python3 -c 'import json,sys; d=json.load(open("/tmp/purge.json")); sys.exit(0 if d.get("success") else 1)'
