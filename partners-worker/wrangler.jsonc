@@ -25,10 +25,10 @@
     "PARTNERS_ALLOWED_ORIGIN": "https://hartwell-labs.pl",
     "PARTNERS_SUCCESS_URL": "https://hartwell-labs.pl/talus/aktywacja",
     "PARTNERS_CANCEL_URL": "https://hartwell-labs.pl/talus",
-    "STRIPE_PRICE_USD": "price_1URfDULvyPZVfvPqlI5iwDvo",
-    "STRIPE_PRICE_PLN": "price_1URciSLvyPZVfvPqz8UlNEZX",
-    "STRIPE_FLEET_PRICE_USD": "price_1URef7LvyPZVfvPqqFgXG5Cg",
-    "STRIPE_FLEET_PRICE_PLN": "price_1URerSLvyPZVfvPqECK0Iy84"
+    "STRIPE_PRICE_USD": "price_1UhoBjLvyPZVfvPqr8k6Sff3",
+    "STRIPE_PRICE_PLN": "price_1UhoBkLvyPZVfvPqAvUfBqEy",
+    "STRIPE_FLEET_PRICE_USD": "price_1UhoBkLvyPZVfvPqa6dNReY8",
+    "STRIPE_FLEET_PRICE_PLN": "price_1UhoBlLvyPZVfvPq47wmFC2G"
   },
   "observability": { "enabled": false }
 }

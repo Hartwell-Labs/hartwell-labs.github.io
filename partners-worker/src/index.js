@@ -546,7 +546,7 @@ function landing_page(flash = {}, values = {}) {
   <div class="stat-strip">
     <div class="stat"><div class="n">20%</div><div class="l">recurring, first payment and renewals</div></div>
     <div class="stat"><div class="n">90 days</div><div class="l">attribution window from the click</div></div>
-    <div class="stat"><div class="n">$10</div><div class="l">per node per year at list price</div></div>
+    <div class="stat"><div class="n">$20</div><div class="l">per node per year at list price</div></div>
   </div>
   ${flash_html}
   <div class="notice" style="margin-top:22px"><strong>Already an affiliate?</strong> Open the dashboard link we sent you. The link is a private credential; do not forward it. <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Partners%20dashboard%20link">Lost it?</a></div>
@@ -569,14 +569,14 @@ function landing_page(flash = {}, values = {}) {
       <h2>A recurring share, not a one-off bounty.</h2>
       <p class="lede" style="font-size:15.5px;margin-bottom:18px">Talus is licensed per node, per year. You earn 20% of the pre-tax amount actually collected — on the first payment and on every renewal. Refunds reverse the commission proportionally.</p>
       <div class="link"><span class="pill">20% recurring</span><span class="pill">paid on request</span><span class="pill">USD or PLN invoice</span></div>
-      <p class="muted" style="font-size:12.5px;margin-top:14px">Illustration at the $50/node list price. Fleet pricing is lower per node; the commission stays 20%.</p>
+      <p class="muted" style="font-size:12.5px;margin-top:14px">Illustration at the $100/node list price. Fleet pricing is lower per node; the commission stays 20%.</p>
     </div>
     <div class="earn-table">
       <table><thead><tr><th>Nodes referred</th><th>Your share / year</th></tr></thead><tbody>
-        <tr><td>10 nodes</td><td>$100</td></tr>
-        <tr><td>50 nodes</td><td>$500</td></tr>
-        <tr><td>200 nodes</td><td>$2,000</td></tr>
-        <tr><td>500 nodes</td><td>$5,000</td></tr>
+        <tr><td>10 nodes</td><td>$200</td></tr>
+        <tr><td>50 nodes</td><td>$1,000</td></tr>
+        <tr><td>200 nodes</td><td>$4,000</td></tr>
+        <tr><td>500 nodes</td><td>$10,000</td></tr>
       </tbody></table>
     </div>
   </div>
