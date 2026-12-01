@@ -344,7 +344,7 @@ Every product of the lab with exactly two destinations: the corporate product we
 | Product | Line | Website | Source |
 |---|---|---|---|
 | Product | Line | Website | Source |
-| talus-process-monitor | Security infrastructure | /talus-process-monitor | GitHub ↗ |
+| talus-process-monitor | Security infrastructure · lightweight EDR for Linux | /talus-process-monitor · lekki EDR | GitHub ↗ |
 | scryer-core | Intelligence platform | /scryer-core | GitHub ↗ |
 | externum | Developer tools | /externum | GitHub ↗ |
 | TrustNode | Trusted compute | /trustnode | GitHub ↗ |
@@ -1805,6 +1805,8 @@ We design and maintain security infrastructure and developer tools: eBPF threat 
 
 Behavioral ransomware detection and response for Linux. eBPF-based, ~280k events per second, seccomp and Landlock self-sandboxing, one static binary — no kernel modules.
 
+Talus as a lightweight EDR for Linux — specs, pricing and comparison →
+
 ```console
 pip install talus-process-monitor
 ```
@@ -2876,7 +2878,7 @@ Projektujemy i utrzymujemy infrastrukturę bezpieczeństwa oraz narzędzia dewel
 
 *Flagowy produkt*
 
-Behawioralna detekcja ransomware i response dla Linuksa. Oparta na eBPF, ~280 tys. zdarzeń na sekundę, samosandboxing seccomp i Landlock, jeden statyczny plik binarny — bez modułów jądra.
+Lekki EDR dla Linuksa (lekki agent detekcji i reagowania): behawioralna detekcja ransomware i response. Oparta na eBPF, ~280 tys. zdarzeń na sekundę, samosandboxing seccomp i Landlock, jeden statyczny plik binarny — bez modułów jądra.
 
 ```console
 pip install talus-process-monitor

@@ -41,6 +41,8 @@ We design and maintain security infrastructure and developer tools: eBPF threat 
 
 Behavioral ransomware detection and response for Linux. eBPF-based, ~280k events per second, seccomp and Landlock self-sandboxing, one static binary — no kernel modules.
 
+Talus as a lightweight EDR for Linux — specs, pricing and comparison →
+
 ```console
 pip install talus-process-monitor
 ```

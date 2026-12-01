@@ -29,7 +29,7 @@ Every product of the lab with exactly two destinations: the corporate product we
 | Product | Line | Website | Source |
 |---|---|---|---|
 | Product | Line | Website | Source |
-| talus-process-monitor | Security infrastructure | /talus-process-monitor | GitHub ↗ |
+| talus-process-monitor | Security infrastructure · lightweight EDR for Linux | /talus-process-monitor · lekki EDR | GitHub ↗ |
 | scryer-core | Intelligence platform | /scryer-core | GitHub ↗ |
 | externum | Developer tools | /externum | GitHub ↗ |
 | TrustNode | Trusted compute | /trustnode | GitHub ↗ |

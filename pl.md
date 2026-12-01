@@ -39,7 +39,7 @@ Projektujemy i utrzymujemy infrastrukturę bezpieczeństwa oraz narzędzia dewel
 
 *Flagowy produkt*
 
-Behawioralna detekcja ransomware i response dla Linuksa. Oparta na eBPF, ~280 tys. zdarzeń na sekundę, samosandboxing seccomp i Landlock, jeden statyczny plik binarny — bez modułów jądra.
+Lekki EDR dla Linuksa (lekki agent detekcji i reagowania): behawioralna detekcja ransomware i response. Oparta na eBPF, ~280 tys. zdarzeń na sekundę, samosandboxing seccomp i Landlock, jeden statyczny plik binarny — bez modułów jądra.
 
 ```console
 pip install talus-process-monitor
