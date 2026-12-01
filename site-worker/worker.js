@@ -247,7 +247,12 @@ async function respond(request, path, body, ctx) {
   // HTML musi byc walidowany, inaczej zmiana na GitHub Pages bywa widoczna
   // dopiero po godzinie i przy okazji wyglada jak wpadka.
   const isHtml = extOf(path) === ".html" || extOf(path) === ".htm";
-  headers.set("cache-control", isHtml ? "public, max-age=120, must-revalidate" : "public, max-age=600");
+  // llms-full.txt jest przepisywany przy kazdym buildzie i AI crawler ma zawsze
+  // czytac biezaca wersje. Strefa trzymala go w cache z dlugim TTL i po commicie
+  // oddawala pazdziernikowe wydanie, wiec ten plik nie moze byc cache'owany
+  // nigdzie po drodze.
+  const noStore = path === "/llms-full.txt";
+  headers.set("cache-control", noStore ? "no-store" : isHtml ? "public, max-age=120, must-revalidate" : "public, max-age=600");
   if (isHtml) {
     const raw = request.method === "HEAD" ? "" : await body.text();
     headers.set("content-security-policy", await cspForHtml(raw));
@@ -259,7 +264,7 @@ async function respond(request, path, body, ctx) {
   // deploy, so a content commit stayed invisible until the next deploy even
   // though the edge TTL was short. The edge cache with a 120s TTL is enough for
   // HTML, and it lapses on its own.
-  if (request.method === "GET" && !isHtml) ctx.waitUntil(caches.default.put(cacheKey(request), secure(res.clone())));
+  if (request.method === "GET" && !isHtml && !noStore) ctx.waitUntil(caches.default.put(cacheKey(request), secure(res.clone())));
   return res;
 }
 
