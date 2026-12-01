@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action https://buy.polar.sh; frame-ancestors 'none'" />
 <title>talu&#115;-process-monitor — Behavioral ransomware detection &amp; response for Linux | Hartwell Labs</title>
-<meta name="description" content="Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $50 per machine per year; $30 from 10 machines." />
+<meta name="description" content="Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $100 per machine per year; $60 from 10 machines." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <meta property="og:site_name" content="Hartwell Labs" />
@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="talu&#115;-process-monitor — Hartwell Labs" />
 <meta name="twitter:description" content="eBPF behavioral ransomware detection for Linux fleets. per-machine licensing, self-hosted." />
 <meta name="twitter:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"talus-process-monitor","operatingSystem":"Linux","applicationCategory":"SecurityApplication","offers":[{"@type":"Offer","name":"Enterprise","description":"One key per machine, one year of updates","price":"50","priceCurrency":"USD","url":"https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09"},{"@type":"Offer","name":"Enterprise Fleet","description":"30 USD per machine per year, minimum 10 machines","price":"300","priceCurrency":"USD","url":"https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07"}],"author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"talus-process-monitor","operatingSystem":"Linux","applicationCategory":"SecurityApplication","offers":[{"@type":"Offer","name":"Enterprise","description":"One key per machine, one year of updates","price":"100","priceCurrency":"USD","url":"https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b"},{"@type":"Offer","name":"Enterprise Fleet","description":"60 USD per machine per year, minimum 10 machines","price":"600","priceCurrency":"USD","url":"https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c"}],"author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -66,12 +66,12 @@
   guardrailed, whitelist-aware, and never at the cost of the host. One static binary. No kernel
   modules. No telemetry.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09">Buy Enterprise &mdash; 1 machine</a>
+    <a class="btn btn-primary" href="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Buy Enterprise &mdash; 1 machine</a>
     <a class="btn btn-secondary" href="https://download.hartwell-labs.pl/">Download</a>
     <a class="btn btn-secondary" href="/docs#talus">Deployment guide</a>
     <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/talus-process-monitor">Source ↗</a>
   </div>
-  <p style="margin-top:14px; color:var(--txt-3); font-size:13.5px;">$50 per machine per year &middot; fleet tier from $30 &middot; one key per machine, delivered by email on payment &middot; VAT invoice &middot; or <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent)">request a quote by email</a></p>
+  <p style="margin-top:14px; color:var(--txt-3); font-size:13.5px;">$100 per machine per year &middot; fleet tier from $60 &middot; one key per machine, delivered by email on payment &middot; VAT invoice &middot; or <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent)">request a quote by email</a></p>
 </div>
 
 <div class="stats">
@@ -166,8 +166,8 @@
     <div class="two-col">
         <div class="pricing">
           <div class="head">
-            <div class="amount">$50<small> / machine / year</small></div>
-            <div class="price-notice"><strong>Valid from 16 Nov through 30 Nov 2026.</strong> New price from 1 Dec 2026: <b>$100 / machine / year</b>.</div>
+            <div class="amount">$100<small> / machine / year</small></div>
+            <div class="price-notice"><strong>Effective from 1 Dec 2026.</strong> Previous price: $50 / machine / year (through 30 Nov 2026).</div>
             <p style="color:var(--txt-2); font-size:14.5px; margin-top:6px;">Enterprise tier &mdash; one key per machine, one year of updates.</p>
           </div>
           <ul>
@@ -179,12 +179,12 @@
             <li>Email support &mdash; 48h business-day response</li>
             <li>Detection engine stays MIT, forever</li>
           </ul>
-          <div style="padding:0 30px 30px;"><a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09">Checkout &mdash; 1 machine</a><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">or request a quote / invoice by email</a></div></div>
+          <div style="padding:0 30px 30px;"><a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Checkout &mdash; 1 machine</a><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">or request a quote / invoice by email</a></div></div>
         </div>
         <div class="pricing">
           <div class="head">
-            <div class="amount">$30<small> / machine / year</small></div>
-            <div class="price-notice"><strong>Valid from 16 Nov through 30 Nov 2026.</strong> New price from 1 Dec 2026: <b>$60 / machine / year</b> (min. 10 machines).</div>
+            <div class="amount">$60<small> / machine / year</small></div>
+            <div class="price-notice"><strong>Effective from 1 Dec 2026.</strong> Previous price: $30 / machine / year (through 30 Nov 2026, min. 10 machines).</div>
             <p style="color:var(--txt-2); font-size:14.5px; margin-top:6px;">Enterprise Fleet &mdash; the same features, minimum 10 machines.</p>
           </div>
           <ul>
@@ -193,7 +193,7 @@
             <li>Each machine gets its own key, issued automatically on payment</li>
             <li>One subscription, one invoice, cancel or change size any time</li>
           </ul>
-          <div style="padding:0 30px 30px;"><a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07">Checkout &mdash; $30 / year</a><div style="text-align:center; margin-top:10px; font-size:13px; color:var(--txt-3);">10 machines or more: <a href="https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07" style="color:var(--accent);">$30 / machine / year</a></div><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Fleet%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0ARenewal%20date%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">more than 500 machines, or net-30 &mdash; write to us</a></div></div>
+          <div style="padding:0 30px 30px;"><a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c">Checkout &mdash; $60 / year</a><div style="text-align:center; margin-top:10px; font-size:13px; color:var(--txt-3);">10 machines or more: <a href="https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c" style="color:var(--accent);">$60 / machine / year</a></div><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Fleet%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0ARenewal%20date%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">more than 500 machines, or net-30 &mdash; write to us</a></div></div>
         </div>
     </div>
     <div class="two-col" style="margin-top:28px;">
