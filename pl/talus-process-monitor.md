@@ -1,17 +1,17 @@
 ---
-title: "Talus — anty-ransomware dla Linuksa (eBPF) | Hartwell Labs"
+title: "Talus — lekki EDR i anty-ransomware dla Linuksa (eBPF) | Hartwell Labs"
 url: https://hartwell-labs.pl/pl/talus-process-monitor/
 canonical: https://hartwell-labs.pl/pl/talus-process-monitor/
 lang: pl
 page_type: product
-description: "Talus Process Monitor to anty-ransomware dla Linuksa oparty na eBPF: behawioralne wykrywanie ransomware, samosandboxing seccomp i Landlock, ~280 tys. zdarzeń/s, jeden statyczny plik binarny bez modułów jądra. Open source, MIT."
+description: "Talus Process Monitor to polski, lekki EDR dla Linuksa oparty na eBPF: behawioralne wykrywanie ransomware z automatyczną odpowiedzią (SIGKILL), samosandboxing seccomp i Landlock, ~280 tys. zdarzeń/s, jeden statyczny plik binarny ~2 MB bez modułów jądra, bez chmury. Od 100 USD / 400 PLN za maszynę rocznie."
 source_html: https://hartwell-labs.pl/pl/talus-process-monitor/
 markdown_twin: https://hartwell-labs.pl/pl/talus-process-monitor.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
-# Talus — anty-ransomware dla Linuksa (eBPF) | Hartwell Labs
+# Talus — lekki EDR i anty-ransomware dla Linuksa (eBPF) | Hartwell Labs
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -22,11 +22,13 @@ generator: tools/build-ai-pages.py
 
 *Security infrastructure · Rust + eBPF · MIT*
 
-# Talus — anty-ransomware dla Linuksa.
+# Talus — lekki EDR i anty-ransomware dla Linuksa.
 
-Talus Process Monitor to anty-ransomware dla Linuksa oparty na eBPF. Zamiast polegać na sygnaturach, wykrywa ransomware behawioralnie — po tym, jak procesy faktycznie się zachowują. Obsługuje ~280 tys. zdarzeń na sekundę, stosuje samosandboxing seccomp i Landlock i dostarcza jeden statyczny plik binarny, bez modułów jądra.
+Talus Process Monitor to polski, lekki EDR dla Linuksa oparty na eBPF. Zamiast polegać na sygnaturach, wykrywa ransomware behawioralnie — po tym, jak procesy faktycznie się zachowują — i reaguje automatycznie, zabijając szyfrujący proces. Obsługuje ~280 tys. zdarzeń na sekundę, stosuje samosandboxing seccomp i Landlock i dostarcza jeden statyczny plik binarny, bez modułów jądra.
 
 [Poradnik wdrożenia](https://hartwell-labs.pl/docs#deployment) → [Kod źródłowy ↗](https://github.com/Hartwell-Labs/talus-process-monitor)
+
+Szukasz lekkiego EDRa dla Linuksa? Zobacz jednostronicowe podsumowanie: specyfikacja, ceny i uczciwe porównanie.
 
 ## Anty-ransomware, który patrzy na zachowanie, nie na sygnatury.
 
@@ -119,8 +121,9 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/pl/`, `Produkty` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Katalog` → `https://hartwell-labs.pl/catalog`, `Dokumentacja` → `https://hartwell-labs.pl/docs`, `Bezpieczeństwo` → `https://hartwell-labs.pl/security`, `Firma` → `https://hartwell-labs.pl/company`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Security infrastructure · Rust + eBPF · MIT_
-   - H1: _Talus — anty-ransomware dla Linuksa._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _Talus Process Monitor to anty-ransomware dla Linuksa oparty na eBPF. Zamiast polegać na sygnaturach, wykrywa ransomware behawioralnie — po tym, jak procesy fakt_
+   - H1: _Talus — lekki EDR i anty-ransomware dla Linuksa._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _Talus Process Monitor to polski, lekki EDR dla Linuksa oparty na eBPF. Zamiast polegać na sygnaturach, wykrywa ransomware behawioralnie — po tym, jak procesy fa_
+   - link: **Zobacz jednostronicowe podsumowanie: specyfikacja, ceny i uczciwe porównanie** → `https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.html`
    - przycisk główny: **Poradnik wdrożenia** → `https://hartwell-labs.pl/docs#deployment`
    - przycisk drugorzędny: **Kod źródłowy ↗** → `https://github.com/Hartwell-Labs/talus-process-monitor`
 3. **Sekcja `#how`** — *Anty-ransomware, który patrzy na zachowanie, nie na sygnatury.*

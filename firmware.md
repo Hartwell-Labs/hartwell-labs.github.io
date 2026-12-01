@@ -7,7 +7,7 @@ page_type: product
 description: "Signed updates, secure boot, SBOM, vulnerability handling and firmware review for products under the Cyber Resilience Act and the Radio Equipment Directive. Technical delivery for assessment bodies, test labs and consultancies."
 source_html: https://hartwell-labs.pl/firmware/
 markdown_twin: https://hartwell-labs.pl/firmware.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 

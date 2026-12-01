@@ -7,7 +7,7 @@ page_type: product
 description: "Talus vs Tetragon: Tetragon needs Cilium + Kubernetes; Talus is a standalone eBPF binary for Linux servers. No sidecars required."
 source_html: https://hartwell-labs.pl/talus-process-monitor/talus-vs-tetragon.html
 markdown_twin: https://hartwell-labs.pl/talus-process-monitor/talus-vs-tetragon.html.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
@@ -36,7 +36,7 @@ Tetragon is a Cilium/Hubble project that excels inside Kubernetes. Talus exists 
 | Auto response | ✅ SIGKILL | ⚠️ via policy |
 | Fleet dashboard | ✅ | ⚠️ via Hubble |
 | Setup time | 5 min | 30+ min (k8s) |
-| Price / node / year | $50 | Free (ops cost) |
+| Price / node / year | $100 single · $60 fleet | Free (ops cost) |
 
 When to pick Tetragon
 

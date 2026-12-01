@@ -1,17 +1,17 @@
 ---
-title: "Talus Pricing — $50/year single, $30/node/year fleet"
+title: "Talus Pricing — $100/year single, $60/node/year fleet"
 url: https://hartwell-labs.pl/talus-process-monitor/pricing.html
 canonical: https://hartwell-labs.pl/talus-process-monitor/pricing.html
 lang: en
 page_type: product
-description: "Talus Process Monitor pricing. Single server $50/yr, fleet $30/node/year (min 10 nodes). PLN + USD. Annual subscription, cancel anytime. Buy and activate in 5 minutes."
+description: "Talus Process Monitor pricing. Single server $100/yr, fleet $60/node/year (min 10 nodes). PLN + USD. Annual subscription, cancel anytime. Buy and activate in 5 minutes."
 source_html: https://hartwell-labs.pl/talus-process-monitor/pricing.html
 markdown_twin: https://hartwell-labs.pl/talus-process-monitor/pricing.html.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
-# Talus Pricing — $50/year single, $30/node/year fleet
+# Talus Pricing — $100/year single, $60/node/year fleet
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -32,27 +32,20 @@ One static eBPF binary per Linux host. Per-machine annual license. Cancel anytim
 | Plan | Single | Fleet |
 |---|---|---|
 | Plan | Single | Fleet |
-| Price per year | $50 / 200 PLN | $30 / 117 PLN per node |
+| Price per year | $100 / 400 PLN | $60 / 234 PLN per node |
 | Min. quantity | 1 | 10 nodes |
-| Billed as | one machine | annual subscription, min $300 |
+| Billed as | one machine | annual subscription, min $600 |
 | Same features | ✅ web dashboard, REST API, SIGKILL auto-response, SIEM sinks, fleet view |
 | License delivery | Ed25519 key by email on Stripe payment — instant |
 | Support | Email, 48h business-day SLA |
 
-Promotional prices valid from 16 Nov through 30 Nov 2026.
-
-    From 1 Dec 2026: 
-$100 / machine / year
- single; 
-$60 / machine / year
- fleet (min. 10 machines).
+Prices effective from 1 Dec 2026.
+ $100 / machine / year single; $60 / machine / year fleet (min. 10 machines).
   
-$50
+$100
  / machine / year
-Valid from 16 Nov through 30 Nov 2026.
- New price from 1 Dec 2026: 
-$100 / machine / year
-.
+Effective from 1 Dec 2026.
+ Previous price was $50 / machine / year.
 
 Enterprise tier — one key per machine.
 
@@ -64,20 +57,18 @@ Enterprise tier — one key per machine.
 Fleet license — nodes
 10 nodes
 500 nodes
-$30
+$60
 /year
-($30 
+($60 
 /node
 )
-117 zł
+234 zł
 /year
-(117 zł 
+(234 zł 
 /node
 )
-Fleet price valid from 16 Nov through 30 Nov 2026.
- New price from 1 Dec 2026: 
-$60 / machine / year
- (min. 10 machines).
+Fleet price effective from 1 Dec 2026.
+ $60 / machine / year (min. 10 machines).
 
 ## Frequent questions
 How is Talus different from Falco or Tetragon?

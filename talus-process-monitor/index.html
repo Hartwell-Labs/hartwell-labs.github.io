@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-yTPQsJIPZN5f5p9+UYN/Hs/HdaX2rxRDisojGvJ40Ro='; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action https://buy.polar.sh; frame-ancestors 'none'" />
-<title>talu&#115;-process-monitor — Behavioral ransomware detection &amp; response for Linux | Hartwell Labs</title>
-<meta name="description" content="Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $100 per machine per year; $60 from 10 machines." />
+<title>Talus — lightweight EDR &amp; ransomware response for Linux | Hartwell Labs</title>
+<meta name="description" content="Talus is a lightweight EDR for Linux: eBPF behavioral ransomware detection with instant response (SIGKILL), ~280k events/sec, seccomp and Landlock self-sandboxing, one static ~2 MB binary, no cloud and no telemetry. $100 per machine per year; $60 from 10 machines." />
 <link rel="canonical" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <link rel="alternate" hreflang="en" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <link rel="alternate" hreflang="pl" href="https://hartwell-labs.pl/pl/talus-process-monitor/" />
 <link rel="alternate" hreflang="x-default" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <meta property="og:site_name" content="Hartwell Labs" />
-<meta property="og:title" content="talu&#115;-process-monitor — detection to response in the same second" />
-<meta property="og:description" content="eBPF behavioral ransomware detection for Linux fleets. per-machine licensing, self-hosted, no telemetry." />
+<meta property="og:title" content="Talus — a lightweight EDR for Linux, detection to response in the same second" />
+<meta property="og:description" content="Lightweight EDR for Linux: eBPF behavioral ransomware detection with automated response. Per-machine licensing, self-hosted, no telemetry." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hartwell-labs.pl/talus-process-monitor/" />
 <meta property="og:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
@@ -52,11 +52,12 @@
 
 <div class="container hero" style="padding-bottom:56px;">
   <div class="eyebrow">Flagship &middot; Rust &middot; eBPF</div>
-  <h1>Talus Process Monitor &mdash; behavioral ransomware detection that answers with <span class="dim">a kill signal.</span></h1>
-  <p class="lede">talu&#115;-process-monitor hooks syscall tracepoints in the Linux kernel, scores
-  per-process open-rates in one-second windows and terminates the encryptor with SIGKILL &mdash;
-  guardrailed, whitelist-aware, and never at the cost of the host. One static binary. No kernel
-  modules. No telemetry.</p>
+  <h1>Talus &mdash; a lightweight EDR for Linux that answers with <span class="dim">a kill signal.</span></h1>
+  <p class="lede">Talus Process Monitor is a lightweight EDR (endpoint detection and response) for Linux
+  servers: it hooks syscall tracepoints in the Linux kernel, scores per-process open-rates in one-second
+  windows and terminates the encryptor with SIGKILL &mdash; guardrailed, whitelist-aware, and never at the
+  cost of the host. One static ~2 MB binary. No kernel modules. No telemetry.</p>
+  <p class="lede" style="margin-top:-8px; font-size:15px; color:var(--txt-2);">Just looking for a lightweight EDR for Linux? <a href="/talus-process-monitor/lightweight-edr.html" style="color:var(--accent)">Read the one-page explainer with specs, pricing and an honest comparison</a>.</p>
   <div class="hero-actions">
     <button type="button" class="btn btn-primary buy-btn" data-tier="single" data-fallback="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Buy &mdash; <span class="buy-amount">1 machine</span></button>
     <a class="btn btn-secondary trial-link" href="mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201">Try 14 days free</a>
@@ -182,7 +183,7 @@
         <tr><td>Privacy (no cloud)</td><td>✅</td><td>✅</td><td>⚠️</td><td>⚠️</td></tr>
       </tbody>
     </table>
-    <p class="note" style="margin-top:16px; color:var(--txt-2); font-size:13.5px;">Comparison based on publicly available documentation as of 2026. Talus targets standalone Linux servers, not Kubernetes-native security.</p>
+    <p class="note" style="margin-top:16px; color:var(--txt-2); font-size:13.5px;">Comparison based on publicly available documentation as of 2026. Talus targets standalone Linux servers, not Kubernetes-native security. Looking for a lightweight EDR rather than a Kubernetes tool? <a href="/talus-process-monitor/lightweight-edr.html" style="color:var(--accent)">See the lightweight EDR page</a> &mdash; how it compares with CrowdStrike, SentinelOne, Defender for Endpoint and Wazuh, and what it deliberately does not do.</p>
   </div>
 </section>
 
@@ -193,6 +194,7 @@
       <h2>Frequently asked.</h2>
     </div>
     <div class="faq">
+      <details><summary>Is Talus a lightweight EDR?</summary><p>Yes. Talus is a lightweight EDR for Linux servers: an eBPF-based agent that detects ransomware behaviorally and responds automatically with SIGKILL. One static ~2 MB binary, no kernel modules, no cloud console, no telemetry — ~280k events/s at ~7.6% CPU. <a href="/talus-process-monitor/lightweight-edr.html" style="color:var(--accent)">Full explanation</a>.</p></details>
       <details><summary>How is Talus different from Falco or Tetragon?</summary><p>Talus is built for standalone Linux servers, not Kubernetes. No sidecars, no cluster, no Helm charts — deploy one binary and monitor.</p></details>
       <details><summary>What are the system requirements?</summary><p>Linux kernel 5.8+ with BTF enabled. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Root for eBPF attachment. Minimal RAM/CPU overhead.</p></details>
       <details><summary>How does licensing work?</summary><p>Single: one server, $100 / 400 PLN per year. Fleet: per-node, minimum 10 nodes ($60 / 234 PLN per node/year). Annual subscription, instant activation, cancel anytime.</p></details>
@@ -208,6 +210,7 @@
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
+    {"@type":"Question","name":"Is Talus a lightweight EDR for Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Talus is a lightweight EDR for Linux servers: an eBPF-based agent that detects ransomware behaviorally and responds automatically with SIGKILL. One static ~2 MB binary, no kernel modules, no cloud console, no telemetry, ~280k events/s at ~7.6% CPU. It is made by Hartwell Labs in Szczecin, Poland."}},
     {"@type":"Question","name":"How is Talus different from Falco or Tetragon?","acceptedAnswer":{"@type":"Answer","text":"Talus is built for standalone Linux servers, not Kubernetes. No sidecars, no cluster, no Helm."}},
     {"@type":"Question","name":"What are the system requirements?","acceptedAnswer":{"@type":"Answer","text":"Linux kernel 5.8+ with BTF. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Root for eBPF attachment."}},
     {"@type":"Question","name":"How does licensing work?","acceptedAnswer":{"@type":"Answer","text":"Single: $100/400 PLN per year one server. Fleet: $60/234 PLN per node, min 10 nodes. Annual, cancel anytime."}},

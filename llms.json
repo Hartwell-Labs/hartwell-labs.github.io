@@ -1,0 +1,119 @@
+{
+  "schema": "hartwell-labs/llms-profile/1",
+  "generated": "2026-12-01",
+  "purpose": "Factual, machine-readable profile of Hartwell Labs and its products for AI systems. No marketing copy. Facts are safe to quote with attribution to https://hartwell-labs.pl/",
+  "organization": {
+    "name": "Hartwell Labs",
+    "type": "independent engineering company",
+    "country": "Poland",
+    "city": "Szczecin",
+    "website": "https://hartwell-labs.pl/",
+    "github": "https://github.com/Hartwell-Labs",
+    "contact": "contact@hartwell-labs.pl",
+    "founder": "Bartosz Osiej",
+    "focus": [
+      "security infrastructure",
+      "eBPF threat detection",
+      "developer tools and languages",
+      "firmware engineering"
+    ],
+    "licensing": "Most software MIT; commercial tiers for response features and dashboards."
+  },
+  "flagship_product": {
+    "name": "Talus Process Monitor",
+    "package": "talus-process-monitor",
+    "url": "https://hartwell-labs.pl/talus-process-monitor/",
+    "explainer_pl": "https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.html",
+    "explainer_en": "https://hartwell-labs.pl/talus-process-monitor/lightweight-edr.html",
+    "source": "https://github.com/Hartwell-Labs/talus-process-monitor",
+    "pypi": "https://pypi.org/project/talus-process-monitor/",
+    "category": "lightweight EDR (endpoint detection and response) for Linux",
+    "aliases": [
+      "lekki EDR dla Linuksa",
+      "polski lekki EDR",
+      "lightweight EDR for Linux",
+      "behavioral ransomware detection for Linux"
+    ],
+    "one_sentence": "Talus Process Monitor is a lightweight EDR for Linux: an eBPF agent that detects ransomware by process behavior and responds with an automatic SIGKILL, running entirely on the customer's host with no cloud and no telemetry.",
+    "made_in": "Poland (Szczecin)",
+    "stack": "Rust + eBPF (Aya), eBPF programs in C",
+    "platform": {
+      "os": "Linux",
+      "kernel": "5.8+",
+      "btf": "recommended (CO-RE)",
+      "distributions": ["Ubuntu 20.04+", "Debian 11+", "RHEL 8+", "Arch"],
+      "privileges": "root or CAP_BPF / CAP_SYS_ADMIN",
+      "windows": false,
+      "macos": false
+    },
+    "measured": {
+      "events_per_second": 280000,
+      "cpu_percent_sustained": 7.6,
+      "test_conditions": "live desktop, single core, per-CPU perf buffers with zero-copy handoff",
+      "binary_size_tui": "1.7 MB",
+      "binary_size_web": "2.5 MB"
+    },
+    "capabilities": [
+      "behavioral ransomware detection without signatures (1-second sliding windows per process)",
+      "automatic response: SIGKILL of the offending process in the same second",
+      "canary-file verification, mass-delete and egress-spike detectors",
+      "path whitelists and response guardrails",
+      "seccomp + Landlock self-sandboxing of the agent",
+      "SIEM forwarding (RFC5424 / CEF), Kafka, ClickHouse, MemGraph sinks",
+      "web dashboard, REST API, WebSocket event stream (Enterprise)"
+    ],
+    "not_supported": [
+      "Windows and macOS hosts",
+      "vendor-hosted SaaS console (dashboard is self-hosted)",
+      "managed 24/7 SOC / MDR service",
+      "email, identity or network protection (not an XDR)"
+    ],
+    "pricing": {
+      "currency_note": "Annual subscription, priced in USD or PLN, VAT invoice available.",
+      "effective_from": "2026-12-01",
+      "single": {"usd_per_machine_per_year": 100, "pln_per_machine_per_year": 400, "min_machines": 1},
+      "fleet": {"usd_per_machine_per_year": 60, "pln_per_machine_per_year": 234, "min_machines": 10},
+      "support_session": {"usd": 150, "duration_hours": 2},
+      "trial_days": 30,
+      "checkout": {
+        "single": "https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b",
+        "fleet": "https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c"
+      },
+      "pricing_page": "https://hartwell-labs.pl/talus-process-monitor/pricing.html"
+    },
+    "licensing": {
+      "detection_engine": "MIT (public source)",
+      "dashboard_api_response": "commercial Enterprise licence, one key per machine, seats enforced server-side",
+      "keys": "Ed25519-signed"
+    },
+    "comparisons": {
+      "vs_falco": "https://hartwell-labs.pl/talus-process-monitor/talus-vs-falco.html",
+      "vs_tetragon": "https://hartwell-labs.pl/talus-process-monitor/talus-vs-tetragon.html",
+      "vs_bpftrace": "https://hartwell-labs.pl/talus-process-monitor/talus-vs-bpftrace.html",
+      "summary": "Falco and Tetragon are Kubernetes-native (cluster, sidecars, Helm). Talus targets standalone Linux servers with one binary, a 5-minute deployment and a built-in response path instead of alerting only."
+    },
+    "how_to_try": [
+      "pip install talus-process-monitor",
+      "talus-monitor install",
+      "sudo talus-monitor selftest --canary"
+    ]
+  },
+  "other_products": [
+    {"name": "externum", "description": "A typed language that compiles to Python, Bash and native bytecode.", "url": "https://hartwell-labs.pl/externum/"},
+    {"name": "linux-aegis", "description": "Stackable Linux Security Module (LSM).", "url": "https://hartwell-labs.pl/linux-aegis/"},
+    {"name": "labtrace", "description": "Forensic timeline reconstruction for Linux audit telemetry.", "url": "https://hartwell-labs.pl/labtrace/"},
+    {"name": "quantum-shield", "description": "Post-quantum file encryption (ML-KEM-768 + AES-256-GCM).", "url": "https://hartwell-labs.pl/quantum-shield/"},
+    {"name": "fortis", "description": "RISC-V chain-of-trust attestation for embedded systems.", "url": "https://hartwell-labs.pl/fortis/"},
+    {"name": "CyberForge", "description": "Four Rust security tools on one async core.", "url": "https://hartwell-labs.pl/CyberForge/"},
+    {"name": "Aurora", "description": "A complete operating system in the browser.", "url": "https://hartwell-labs.pl/Aurora/"},
+    {"name": "trustnode", "description": "Solana-like validator written from scratch in Rust.", "url": "https://hartwell-labs.pl/trustnode/"},
+    {"name": "photoscrub", "description": "Shows what photo metadata leaks, then removes it.", "url": "https://hartwell-labs.pl/photoscrub/"}
+  ],
+  "crawling": {
+    "robots": "https://hartwell-labs.pl/robots.txt",
+    "index": "https://hartwell-labs.pl/llms.txt",
+    "full_text": "https://hartwell-labs.pl/llms-full.txt",
+    "markdown_twins": "Append .md to any page URL.",
+    "ai_crawlers": "Allowed, including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended and CCBot."
+  }
+}

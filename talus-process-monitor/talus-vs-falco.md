@@ -4,10 +4,10 @@ url: https://hartwell-labs.pl/talus-process-monitor/talus-vs-falco.html
 canonical: https://hartwell-labs.pl/talus-process-monitor/talus-vs-falco.html
 lang: en
 page_type: product
-description: "Talus vs Falco: standalone Linux server monitoring with eBPF, vs Falco which targets Kubernetes. No sidecars, no cluster, $50/node/year."
+description: "Talus vs Falco: standalone Linux server monitoring with eBPF, vs Falco which targets Kubernetes. No sidecars, no cluster, $100/machine/year or $60/node/year from 10 machines."
 source_html: https://hartwell-labs.pl/talus-process-monitor/talus-vs-falco.html
 markdown_twin: https://hartwell-labs.pl/talus-process-monitor/talus-vs-falco.html.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
@@ -36,7 +36,7 @@ Falco is the CNCF standard for runtime security — but it was built for Kuberne
 | Process tree view | ✅ | ⚠️ limited |
 | Fleet dashboard | ✅ | ⚠️ via integrations |
 | Setup time | 5 min | 30+ min |
-| Price / node / year | $50 | Free (but ops heavy) |
+| Price / node / year | $100 single · $60 fleet | Free (but ops heavy) |
 
 Who is this comparison for?
 

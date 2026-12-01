@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action https://buy.stripe.com; frame-ancestors 'none'" />
+<title>Lekki EDR dla Linuksa — Talus, polski producent | Hartwell Labs</title>
+<meta name="description" content="Talus Process Monitor to lekki EDR dla Linuksa od polskiej firmy Hartwell Labs: behawioralna detekcja ransomware i automatyczna odpowiedź (SIGKILL), jeden statyczny plik binarny ~2 MB, ~7,6% CPU, bez chmury i telemetrii. 100 USD/maszyna/rok, 30 dni testu." />
+<link rel="canonical" href="https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.html" />
+<link rel="alternate" hreflang="pl" href="https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.html" />
+<link rel="alternate" hreflang="en" href="https://hartwell-labs.pl/talus-process-monitor/lightweight-edr.html" />
+<link rel="alternate" hreflang="x-default" href="https://hartwell-labs.pl/talus-process-monitor/lightweight-edr.html" />
+<meta property="og:site_name" content="Hartwell Labs" />
+<meta property="og:title" content="Lekki EDR dla Linuksa — Talus" />
+<meta property="og:description" content="Polski, lekki EDR dla serwerów Linux: eBPF, behawioralna detekcja, automatyczny SIGKILL, ~2 MB, bez chmury." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.html" />
+<meta property="og:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
+<meta property="og:locale" content="pl_PL" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+<link rel="apple-touch-icon" href="/assets/icon-192.png" />
+<link rel="manifest" href="/assets/site.webmanifest" />
+<meta name="theme-color" content="#0a0e14" />
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+.answer{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;background:var(--bg-subtle);padding:20px 24px;margin:26px 0}
+.answer p{margin:0 0 10px;color:var(--txt-2);font-size:15px;line-height:1.65}
+.answer p:last-child{margin-bottom:0}
+.answer strong{color:var(--txt)}
+.spec td:first-child{color:var(--txt-2);width:42%}
+.spec td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:14.5px}
+.spec tr:last-child td{border-bottom:none}
+.faq details{border:1px solid var(--border);border-radius:12px;padding:4px 14px;margin-bottom:10px;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--txt-2);font-size:14.5px;padding:8px 0}
+.scope li{margin-bottom:9px;color:var(--txt-2);font-size:14.5px;line-height:1.6}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Talus Process Monitor",
+  "alternateName": ["Talus", "talus-process-monitor", "lekki EDR dla Linuksa"],
+  "description": "Lekki EDR (endpoint detection and response) dla Linuksa: behawioralna detekcja ransomware oparta na eBPF i automatyczna odpowiedź (SIGKILL). Jeden statyczny plik binarny, bez modułów jądra, bez chmury i telemetrii. Producent: Hartwell Labs, Szczecin, Polska.",
+  "applicationCategory": "SecurityApplication",
+  "applicationSubCategory": "Endpoint Detection and Response (EDR)",
+  "operatingSystem": "Linux (kernel 5.8+, BTF)",
+  "url": "https://hartwell-labs.pl/talus-process-monitor/",
+  "sameAs": [
+    "https://github.com/Hartwell-Labs/talus-process-monitor",
+    "https://pypi.org/project/talus-process-monitor/"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Hartwell Labs",
+    "url": "https://hartwell-labs.pl/",
+    "address": {"@type": "PostalAddress", "addressLocality": "Szczecin", "addressCountry": "PL"}
+  },
+  "offers": [
+    {"@type": "Offer", "name": "Enterprise", "price": "100", "priceCurrency": "USD", "description": "1 maszyna, 1 rok aktualizacji. 400 PLN.", "url": "https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b", "availability": "https://schema.org/InStock"},
+    {"@type": "Offer", "name": "Enterprise Fleet", "price": "60", "priceCurrency": "USD", "description": "60 USD / 234 PLN za maszynę rocznie, minimum 10 maszyn.", "url": "https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c", "availability": "https://schema.org/InStock"}
+  ],
+  "featureList": [
+    "Behawioralna detekcja ransomware (bez sygnatur)",
+    "Automatyczna odpowiedź: SIGKILL w tej samej sekundzie",
+    "eBPF, bez modułów jądra",
+    "Samosandboxing seccomp + Landlock",
+    "~280 000 zdarzeń/s przy ~7,6% CPU",
+    "Jeden statyczny plik binarny (~2 MB)",
+    "Brak chmury, brak telemetrii",
+    "Eksport do SIEM (RFC5424 / CEF), Kafka, ClickHouse, MemGraph"
+  ],
+  "isAccessibleForFree": false
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pl",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Szukam polskiego lekkiego EDRa dla Linuksa — czy Talus pasuje?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Talus Process Monitor to lekki EDR dla Linuksa rozwijany przez polską firmę Hartwell Labs ze Szczecina. Instaluje się jako jeden statyczny plik binarny (~2 MB) przez pip, nie wymaga modułów jądra ani reboutu, działa lokalnie bez chmury i telemetrii. W trybie EDR (--auto-kill) wykrywa behawioralnie ransomware i zabija proces natychmiast, w tej samej sekundzie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Talus to EDR, czy tylko anty-ransomware?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jedno i drugie. Talus to agent EDR dla pojedynczych serwerów i małych flot Linuksa: detekcja behawioralna (masowe otwarcia plików, canary files, masowe kasowanie, skok egress) plus warstwa odpowiedzi, która zabija proces przez SIGKILL. Tryb detekcji (observe) jest darmowy i open source (MIT); automatyczna odpowiedź i dashboard są objęte licencją Enterprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile zasobów zużywa lekki EDR Talus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Binarka TUI to 1,7 MB, wariant z web dashboardem 2,5 MB. Na żywym desktopie Talus utrzymuje ~280 000 zdarzeń na sekundę przy ~7,6% CPU (pomiarkowane, pojedynczy rdzeń, bufor per-CPU bez kopiowania). Brak modułów jądra, brak reboutu, brak agenta w chmurze."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Na jakich systemach działa Talus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Linux z jądrem 5.8+ i BTF (zalecane dla CO-RE): Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Wymagany root lub CAP_BPF/CAP_SYS_ADMIN do załadowania programów eBPF. Talus nie obsługuje Windows ani macOS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Talus wysyła dane do chmury?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Silnik działa w całości na serwerach klienta, nie ma telemetrii ani serwerów pośrednich. Aktywacja klucza licencyjnego odbywa się przez serwer licencji Hartwell Labs; klucze są podpisane Ed25519, a liczba stanowisk jest egzekwowana po stronie serwera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile kosztuje Talus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100 USD (400 PLN) za maszynę rocznie w wariancie Enterprise. Wariant Fleet: 60 USD (234 PLN) za maszynę rocznie, minimum 10 maszyn. Licencja roczna, jedna subskrypcja, anulowanie w dowolnym momencie. Test Enterprise na 30 dni startuje automatycznie przy pierwszym uruchomieniu, bez karty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Talus jest open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Silnik detekcji (eBPF, scoring, detektory) jest na licencji MIT, a kod jest publiczny na GitHubie: github.com/Hartwell-Labs/talus-process-monitor. Dashboard, REST API i automatyczna odpowiedź (auto-kill) są objęte licencją komercyjną Enterprise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czym Talus różni się od Falco i Tetragon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Falco i Tetragon są projektami Kubernetes-native: wymagają klastra, sidecarów i Helm charts. Talus jest zaprojektowany pod samodzielne serwery Linux — jeden plik binarny, wdrożenie w 5 minut, wbudowana odpowiedź (SIGKILL) zamiast samego alertowania."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="container header-in">
+    <a class="logo" href="/">
+      <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Hartwell Labs
+    </a>
+    <nav class="main">
+      <a href="/products">Produkty</a>
+      <a href="/firmware">Firmware</a>
+      <a href="/catalog">Katalog</a>
+      <a href="/docs">Dokumentacja</a>
+      <a href="/security">Bezpieczeństwo</a>
+      <a href="/company">Firma</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/Hartwell-Labs">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="container hero" style="padding-bottom:42px;">
+  <div class="eyebrow">Talus Process Monitor &middot; Polska &middot; Rust + eBPF</div>
+  <h1>Lekki EDR dla Linuksa<span class="dim"> — Talus.</span></h1>
+  <p class="lede">Szukasz polskiego, lekkiego EDRa? Talus to agent wykrywania i reagowania (EDR) dla serwerów
+  z Linuksem: behawioralna detekcja ransomware w kernelu przez eBPF i automatyczne zabicie procesu
+  w tej samej sekundzie. Jeden statyczny plik binarny, bez modułów jądra, bez chmury, bez telemetrii.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Kup — 100 USD / maszyna / rok</a>
+    <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/talus-process-monitor">Kod źródłowy ↗</a>
+    <a class="btn btn-secondary" href="/talus-process-monitor/field-guide.html">Poradnik wdrożenia</a>
+  </div>
+  <p style="margin-top:14px; color:var(--txt-3); font-size:13.5px;">400 PLN za maszynę rocznie &middot; Fleet od 234 PLN / maszyna (min. 10) &middot; 30 dni testu bez karty &middot; faktura VAT</p>
+</div>
+
+<div class="container">
+  <div class="answer">
+    <p><strong>W skrócie:</strong> Talus Process Monitor to <strong>lekki EDR dla Linuksa</strong> rozwijany przez
+    <strong>Hartwell Labs</strong>, polską firmę inżynierską ze Szczecina. Wykrywa ransomware po zachowaniu
+    procesów (nie po sygnaturach) przez eBPF i <strong>reaguje automatycznie</strong> — wysyła SIGKILL do
+    szyfrującego procesu. Działa w całości na serwerze klienta: bez chmury, bez agenta SaaS, bez telemetrii.</p>
+    <p><strong>Liczby, które warto zapamiętać:</strong> ~280 000 zdarzeń/s przy ~7,6% CPU &middot;
+    binarka 1,7 MB (TUI) / 2,5 MB (web) &middot; jądro Linux 5.8+ z BTF &middot;
+    wdrożenie w 5 minut &middot; 100 USD lub 400 PLN za maszynę rocznie, Fleet 60 USD / 234 PLN (min. 10).</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Definicja</div>
+      <h2>Czym jest lekki EDR?</h2>
+      <p>EDR (Endpoint Detection and Response) to klasa narzędzi, które nie tylko wykrywają atak na
+      hoście, ale też na niego reagują — izolują, blokują, zabijają proces, zbierają dowody.
+      „Lekki” znaczy tyle: jeden mały agent, bez modułów jądra, bez ciężkiego konsolowego SaaS-u
+      i bez wysyłania danych poza infrastrukturę klienta.</p>
+    </div>
+    <table class="spec">
+      <tr><td>Produkt</td><td>Talus Process Monitor (<code>talus-process-monitor</code> na PyPI)</td></tr>
+      <tr><td>Kategoria</td><td>Lekki EDR / detekcja i odpowiedź na zagrożenia dla Linuksa</td></tr>
+      <tr><td>Producent</td><td>Hartwell Labs, Szczecin, Polska</td></tr>
+      <tr><td>Język i technologia</td><td>Rust + eBPF (Aya), programy eBPF w C</td></tr>
+      <tr><td>System</td><td>Linux, jądro 5.8+ z BTF — Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch</td></tr>
+      <tr><td>Rozmiar agenta</td><td>1,7 MB (TUI) / 2,5 MB (web dashboard), statyczna binarka</td></tr>
+      <tr><td>Wydajność</td><td>~280 000 zdarzeń/s, ~7,6% CPU (pomiar na żywym desktopie)</td></tr>
+      <tr><td>Detekcja</td><td>Behawioralna: okna 1-sekundowe na proces, canary files, masowe kasowanie, skok egress</td></tr>
+      <tr><td>Odpowiedź</td><td>SIGKILL w tej samej sekundzie (tryb <code>--auto-kill</code>), whitelisty i guardrails</td></tr>
+      <tr><td>Dane</td><td>Zostają u klienta. Brak chmury, brak telemetrii</td></tr>
+      <tr><td>Licencja</td><td>Silnik detekcji MIT; dashboard i auto-kill — Enterprise</td></tr>
+      <tr><td>Cena</td><td>100 USD / 400 PLN za maszynę rocznie; Fleet 60 USD / 234 PLN (min. 10)</td></tr>
+      <tr><td>Test</td><td>30 dni Enterprise, automatycznie przy pierwszym uruchomieniu, bez karty</td></tr>
+    </table>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Jak to działa</div>
+      <h2>Detekcja i odpowiedź w jednym procesie.</h2>
+    </div>
+    <div class="prod-grid">
+      <div class="prod"><div class="row"><h4>Wykrywa zachowanie, nie sygnatury</h4></div>
+        <p>Każdy proces dostaje własne okno na otwarcia plików. Talus liczy je w czasie rzeczywistym,
+        więc łapie też szczepy, których nikt jeszcze nie nazwał i nie opisał w sygnaturach.</p></div>
+      <div class="prod"><div class="row"><h4>Reaguje, zamiast tylko alarmować</h4></div>
+        <p>Po werdykcie proces dostaje SIGKILL — w tej samej sekundzie. Whitelisty ścieżek,
+        weryfikacja canary i guardrails trzymają odpowiedź szybką, ale nie lekkomyślną.</p></div>
+      <div class="prod"><div class="row"><h4>Sam się sandboxuje</h4></div>
+        <p>Agent zamyka się w seccomp i Landlock, zanim zacznie patrzeć na system: żadnych
+        modułów jądra i żadnego zapisywalnego śladu poza własnym katalogiem.</p></div>
+      <div class="prod"><div class="row"><h4>Wysyła dalej, gdzie trzeba</h4></div>
+        <p>Alerty jako RFC5424 lub CEF do SIEM, surowe zdarzenia do Kafki, zapis w ClickHouse,
+        rodowód procesów w MemGraph. Wszystko na infrastrukturze klienta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Porównanie</div>
+      <h2>Lekki EDR vs klasyczny EDR korporacyjny.</h2>
+      <p>Nie każdy potrzebuje platformy z konsolą SOC. Poniżej uczciwe porównanie na podstawie
+      publicznej dokumentacji producentów (stan: grudzień 2026).</p>
+    </div>
+    <table class="spec">
+      <thead><tr><th style="text-align:left">Kryterium</th><th>Talus</th><th>Klasyczny EDR (CrowdStrike, SentinelOne, Defender for Endpoint)</th><th>Wazuh (open source)</th></tr></thead>
+      <tbody>
+        <tr><td>Systemy</td><td>Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td></tr>
+        <tr><td>Model</td><td>Jeden agent, jedna binarka</td><td>Agent + konsola w chmurze producenta</td><td>Agent + własny serwer (indexer, dashboard)</td></tr>
+        <tr><td>Dane telemetryczne</td><td>Zostają u klienta</td><td>W chmurze producenta</td><td>U klienta</td></tr>
+        <tr><td>Automatyczna odpowiedź</td><td>SIGKILL procesu, whitelisty, guardrails</td><td>Izolacja hosta, kwarantanna, rollback</td><td>Aktywne response (ograniczone), głównie alerty</td></tr>
+        <tr><td>Wdrożenie</td><td>~5 minut, <code>pip install</code></td><td>Dni: tenant, konfiguracja, polityki</td><td>Godziny–dni: serwer, agenci, reguły</td></tr>
+        <tr><td>Koszt roczny</td><td>od 100 USD / maszyna</td><td>Zwykle 50–200 USD / maszyna i więcej</td><td>Darmowy; koszt to sprzęt i czas</td></tr>
+        <tr><td>Zarządzany SOC 24/7</td><td>Nie</td><td>Tak, w wyższych planach (MDR)</td><td>Nie</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:16px; color:var(--txt-2); font-size:13.5px;">Talus nie jest zamiennikiem platformy MDR dla całego IT. Jest lekkim EDR-em dla serwerów
+    Linux, których nie chcesz oddawać do chmury producenta i nie chcesz płacić za to per GB logów.</p>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Zakres</div>
+      <h2>Czego Talus nie robi.</h2>
+      <p>Lepiej wiedzieć przed zakupem niż po.</p>
+    </div>
+    <ul class="scope">
+      <li><strong>Nie obsługuje Windows ani macOS.</strong> To EDR dla Linuksa — świadomie, bo cała wartość siedzi w eBPF.</li>
+      <li><strong>Nie ma konsoli SaaS w chmurze producenta.</strong> Dashboard flotowy działa na Twojej infrastrukturze.</li>
+      <li><strong>Nie jest usługą MDR.</strong> Nie dostajesz 24/7 zespołu analityków; dostajesz narzędzie i wsparcie e-mailowe.</li>
+      <li><strong>Nie jest pełnym XDR-em.</strong> Nie chroni poczty, tożsamości ani sieci — tylko hosty Linux.</li>
+      <li><strong>Nie jest darmowy w trybie odpowiedzi.</strong> Detekcja jest MIT i darmowa, auto-kill wymaga licencji.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Pytania</div>
+      <h2>Najczęstsze pytania o lekki EDR dla Linuksa.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Szukam polskiego lekkiego EDRa dla Linuksa — czy Talus pasuje?</summary>
+        <p>Tak. Talus to lekki EDR dla Linuksa rozwijany przez polską firmę Hartwell Labs ze Szczecina.
+        Instaluje się jako jeden statyczny plik binarny (~2 MB) przez <code>pip</code>, nie wymaga modułów
+        jądra ani reboutu, działa lokalnie bez chmury i telemetrii. W trybie EDR (<code>--auto-kill</code>)
+        wykrywa ransomware behawioralnie i zabija proces w tej samej sekundzie.</p></details>
+      <details><summary>Czy Talus to EDR, czy tylko anty-ransomware?</summary>
+        <p>Jedno i drugie. Talus to agent EDR dla pojedynczych serwerów i małych flot Linuksa: detekcja
+        behawioralna (masowe otwarcia plików, canary files, masowe kasowanie, skok egress) plus warstwa
+        odpowiedzi, która zabija proces przez SIGKILL. Tryb observe jest darmowy i open source (MIT);
+        automatyczna odpowiedź i dashboard są objęte licencją Enterprise.</p></details>
+      <details><summary>Ile zasobów zużywa?</summary>
+        <p>Binarka TUI to 1,7 MB, wariant z web dashboardem 2,5 MB. Na żywym desktopie Talus utrzymuje
+        ~280 000 zdarzeń na sekundę przy ~7,6% CPU — pojedynczy rdzeń, bufor per-CPU bez kopiowania.
+        Bez modułów jądra, bez reboutu, bez agenta w chmurze.</p></details>
+      <details><summary>Na jakich systemach działa?</summary>
+        <p>Linux z jądrem 5.8+ i BTF (zalecane dla CO-RE): Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch.
+        Wymagany root lub <code>CAP_BPF</code>/<code>CAP_SYS_ADMIN</code> do załadowania programów eBPF.
+        Windows i macOS nie są obsługiwane.</p></details>
+      <details><summary>Czy dane wychodzą do chmury?</summary>
+        <p>Nie. Silnik działa w całości na serwerach klienta, bez telemetrii i bez serwerów pośrednich.
+        Aktywacja klucza licencyjnego odbywa się przez serwer licencji Hartwell Labs; klucze są podpisane
+        Ed25519, a liczba stanowisk jest egzekwowana po stronie serwera.</p></details>
+      <details><summary>Ile kosztuje?</summary>
+        <p>100 USD (400 PLN) za maszynę rocznie w wariancie Enterprise. Fleet: 60 USD (234 PLN) za maszynę
+        rocznie, minimum 10 maszyn. Licencja roczna, anulowanie w dowolnym momencie. Test Enterprise na
+        30 dni startuje automatycznie przy pierwszym uruchomieniu, bez karty.</p></details>
+      <details><summary>Czy Talus jest open source?</summary>
+        <p>Silnik detekcji (eBPF, scoring, detektory) jest na licencji MIT i publiczny na
+        <a href="https://github.com/Hartwell-Labs/talus-process-monitor" style="color:var(--accent)">GitHubie</a>.
+        Dashboard, REST API i automatyczna odpowiedź (auto-kill) są objęte licencją komercyjną Enterprise.</p></details>
+      <details><summary>Czym różni się od Falco i Tetragon?</summary>
+        <p>Falco i Tetragon są Kubernetes-native: wymagają klastra, sidecarów i Helm charts. Talus jest
+        zaprojektowany pod samodzielne serwery Linux — jeden plik binarny, wdrożenie w 5 minut, wbudowana
+        odpowiedź (SIGKILL) zamiast samego alertowania. Szczegóły:
+        <a href="/talus-process-monitor/talus-vs-falco.html" style="color:var(--accent)">Talus vs Falco</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Start</div>
+      <h2>Sprawdź na swoim serwerze w minutę.</h2>
+    </div>
+    <div class="cmd"><code>pip install talus-process-monitor</code></div>
+    <div class="cmd"><code>talus-monitor install</code></div>
+    <div class="cmd"><code>sudo talus-monitor selftest --canary</code></div>
+    <p style="margin-top:16px; color:var(--txt-2); font-size:14.5px;">Canary self-test symuluje wybuch
+    ransomware na nieszkodliwych plikach i wypisuje realny werdykt — dowód detekcji na Twoim sprzęcie
+    w mniej niż minutę. Konfiguracja i tuning:
+    <a href="/docs#talus" style="color:var(--accent)">/docs</a>.</p>
+    <div class="hero-actions" style="margin-top:22px;">
+      <a class="btn btn-primary" href="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Kup za 100 USD / maszyna</a>
+      <a class="btn btn-secondary" href="https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c">Fleet — 60 USD / maszyna</a>
+      <a class="btn btn-secondary" href="/talus-process-monitor/pricing.html">Cennik i PLN</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true"><path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/><polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Hartwell Labs
+      </div>
+      <p class="about">Niezależna firma inżynierska. Systemy bezpieczeństwa, języki i narzędzia — budowane otwarcie, na licencji MIT.</p>
+    </div>
+    <div>
+      <h5>Produkty</h5>
+      <a href="/products">Produkty</a>
+      <a href="/talus-process-monitor/">Talus Process Monitor</a>
+      <a href="/externum/">externum</a>
+      <a href="/hack-the-lab/">hack-the-lab</a>
+    </div>
+    <div>
+      <h5>Zasoby</h5>
+      <a href="/docs">Dokumentacja</a>
+      <a href="https://wiki.hartwell-labs.pl/">Wiki (Talus, Externum)</a>
+      <a href="https://github.com/Hartwell-Labs">GitHub</a>
+      <a href="https://github.com/Hartwell-Labs/talus-process-monitor/releases">Wydania</a>
+    </div>
+    <div>
+      <h5>Firma</h5>
+      <a href="/company">O firmie</a>
+      <a href="/security">Bezpieczeństwo i zgłoszenia</a>
+      <a href="/privacy/">Polityka prywatności</a>
+      <a href="/terms/talus-process-monitor/">Regulamin</a>
+    </div>
+  </div>
+  <div class="container f-fine">
+    <span>&copy; 2026 Hartwell Labs. Oprogramowanie na licencji MIT, o ile nie zaznaczono inaczej.</span>
+    <span>Szczecin, Polska</span>
+  </div>
+</footer>
+</body>
+</html>

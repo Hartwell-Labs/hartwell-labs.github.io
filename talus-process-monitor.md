@@ -1,17 +1,17 @@
 ---
-title: "talus-process-monitor — Behavioral ransomware detection & response for Linux | Hartwell Labs"
+title: "Talus — lightweight EDR & ransomware response for Linux | Hartwell Labs"
 url: https://hartwell-labs.pl/talus-process-monitor/
 canonical: https://hartwell-labs.pl/talus-process-monitor/
 lang: en
 page_type: product
-description: "Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $50 per machine per year; $30 from 10 machines."
+description: "Talus is a lightweight EDR for Linux: eBPF behavioral ransomware detection with instant response (SIGKILL), ~280k events/sec, seccomp and Landlock self-sandboxing, one static ~2 MB binary, no cloud and no telemetry. $100 per machine per year; $60 from 10 machines."
 source_html: https://hartwell-labs.pl/talus-process-monitor/
 markdown_twin: https://hartwell-labs.pl/talus-process-monitor.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
-# talus-process-monitor — Behavioral ransomware detection & response for Linux | Hartwell Labs
+# Talus — lightweight EDR & ransomware response for Linux | Hartwell Labs
 
 > Maszynowo czytelna wersja strony. Zawiera **pełną treść** oraz, niżej, **specyfikację wyglądu** — na wypadek, gdy AI nie może otworzyć strony.
 > Konwencja plików dla AI: https://llmstxt.org — indeks `llms.txt`, wszystko `llms-full.txt`.
@@ -22,13 +22,15 @@ generator: tools/build-ai-pages.py
 
 *Flagship · Rust · eBPF*
 
-# Talus Process Monitor — behavioral ransomware detection that answers with a kill signal.
+# Talus — a lightweight EDR for Linux that answers with a kill signal.
 
-talus-process-monitor hooks syscall tracepoints in the Linux kernel, scores per-process open-rates in one-second windows and terminates the encryptor with SIGKILL — guardrailed, whitelist-aware, and never at the cost of the host. One static binary. No kernel modules. No telemetry.
+Talus Process Monitor is a lightweight EDR (endpoint detection and response) for Linux servers: it hooks syscall tracepoints in the Linux kernel, scores per-process open-rates in one-second windows and terminates the encryptor with SIGKILL — guardrailed, whitelist-aware, and never at the cost of the host. One static ~2 MB binary. No kernel modules. No telemetry.
 
 [Try 14 days free](mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201) → [Deployment guide](https://hartwell-labs.pl/docs#talus) → [Source ↗](https://github.com/Hartwell-Labs/talus-process-monitor)
 
-$50 per machine per year · fleet tier from $30 · one key per machine, delivered by email on payment · VAT invoice · or request a quote by email
+Just looking for a lightweight EDR for Linux? Read the one-page explainer with specs, pricing and an honest comparison.
+
+$100 per machine per year · fleet tier from $60 · one key per machine, delivered by email on payment · VAT invoice · or request a quote by email
 
 | Value | Label |
 |---|---|
@@ -141,14 +143,18 @@ Talus monitors individual servers and small fleets — no sidecars, no cluster, 
 | No Kubernetes required | ✅ | ✅ | ❌ | ❌ |
 | Standalone (no sidecar) | ✅ | ✅ | ❌ | ❌ |
 | Setup time | 5 min | CLI only | 30+ min | 30+ min |
-| Price / year | $50 | Free | Free–$500+ | Free–$500+ |
+| Price / year | $100 | Free | Free–$500+ | Free–$500+ |
 | Privacy (no cloud) | ✅ | ✅ | ⚠️ | ⚠️ |
 
-Comparison based on publicly available documentation as of 2026. Talus targets standalone Linux servers, not Kubernetes-native security.
+Comparison based on publicly available documentation as of 2026. Talus targets standalone Linux servers, not Kubernetes-native security. Looking for a lightweight EDR rather than a Kubernetes tool? See the lightweight EDR page — how it compares with CrowdStrike, SentinelOne, Defender for Endpoint and Wazuh, and what it deliberately does not do.
 
 ## Frequently asked.
 
 *Questions*
+
+Is Talus a lightweight EDR?
+
+Yes. Talus is a lightweight EDR for Linux servers: an eBPF-based agent that detects ransomware behaviorally and responds automatically with SIGKILL. One static ~2 MB binary, no kernel modules, no cloud console, no telemetry — ~280k events/s at ~7.6% CPU. Full explanation.
 
 How is Talus different from Falco or Tetragon?
 
@@ -160,7 +166,7 @@ Linux kernel 5.8+ with BTF enabled. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Ro
 
 How does licensing work?
 
-Single: one server, $50 / 200 PLN per year. Fleet: per-node, minimum 10 nodes ($30 / 117 PLN per node/year). Annual subscription, instant activation, cancel anytime.
+Single: one server, $100 / 400 PLN per year. Fleet: per-node, minimum 10 nodes ($60 / 234 PLN per node/year). Annual subscription, instant activation, cancel anytime.
 
 Can I try before buying?
 
@@ -178,12 +184,10 @@ Stripe checkout — card payments globally, priced in USD or PLN.
 
 *Pricing*
 
-$50
+$100
  / machine / year
-Valid from 16 Nov through 30 Nov 2026.
- New price from 1 Dec 2026: 
-$100 / machine / year
-.
+Effective from 1 Dec 2026.
+ Previous price was $50 / machine / year.
 
 Enterprise tier — one key per machine, one year of updates.
 
@@ -195,12 +199,10 @@ Enterprise tier — one key per machine, one year of updates.
         - Email support — 48h business-day response
         - Detection engine stays MIT, forever
 
-$30
+$60
  / machine / year
-Valid from 16 Nov through 30 Nov 2026.
- New price from 1 Dec 2026: 
-$60 / machine / year
- (min. 10 machines).
+Effective from 1 Dec 2026.
+ Previous price was $30 / machine / year (min. 10 machines).
 
 Enterprise Fleet — the same features, minimum 10 machines.
 
@@ -232,7 +234,7 @@ Support Session — two hours with the engineer who wrote it.
 
 #### MSPs & resellers
 
-Fleet tier starts at $30 per machine for 10 or more — your margin above that. Write to important@hartwell-labs.pl for the vendor order form — net-30 available on direct invoice.
+Fleet tier starts at $60 per machine for 10 or more — your margin above that. Write to important@hartwell-labs.pl for the vendor order form — net-30 available on direct invoice.
 
 ## Verifiable end-to-end.
 
@@ -314,8 +316,9 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/`, `Products` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Catalog` → `https://hartwell-labs.pl/catalog`, `Docs` → `https://hartwell-labs.pl/docs`, `Security` → `https://hartwell-labs.pl/security`, `Company` → `https://hartwell-labs.pl/company`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Flagship · Rust · eBPF_
-   - H1: _Talus Process Monitor — behavioral ransomware detection that answers with a kill signal._ (krój 44–68px, `letter-spacing: -.02em`)
-   - Lede (`--txt-2`, ~19px): _talus-process-monitor hooks syscall tracepoints in the Linux kernel, scores per-process open-rates in one-second windows and terminates the encryptor with SIGKI_
+   - H1: _Talus — a lightweight EDR for Linux that answers with a kill signal._ (krój 44–68px, `letter-spacing: -.02em`)
+   - Lede (`--txt-2`, ~19px): _Talus Process Monitor is a lightweight EDR (endpoint detection and response) for Linux servers: it hooks syscall tracepoints in the Linux kernel, scores per-pro_
+   - link: **Read the one-page explainer with specs, pricing and an honest comparison** → `https://hartwell-labs.pl/talus-process-monitor/lightweight-edr.html`
    - przycisk drugorzędny: **Try 14 days free** → `mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201`
    - przycisk drugorzędny: **Deployment guide** → `https://hartwell-labs.pl/docs#talus`
    - przycisk drugorzędny: **Source ↗** → `https://github.com/Hartwell-Labs/talus-process-monitor`
@@ -342,7 +345,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - Zawartość: 1 tabel; tekst (2 akapitów)
 9. **Sekcja `#faq`** — *Frequently asked.*
    - Kicker: _Questions_ (11–12px, wersaliki, `--txt-3`)
-   - Zawartość: tekst (6 akapitów)
+   - Zawartość: tekst (7 akapitów)
 10. **Sekcja `#pricing`** — *Priced like a tool, not like a platform.*
    - Kicker: _Pricing_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 1 tabel; tekst (4 akapitów)

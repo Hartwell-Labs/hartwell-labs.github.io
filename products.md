@@ -7,7 +7,7 @@ page_type: catalog
 description: "The Hartwell Labs product catalog: eBPF threat detection (talus-process-monitor), post-quantum cryptography, kernel security, programming languages and offensive-security tooling. Open source, MIT licensed."
 source_html: https://hartwell-labs.pl/products/
 markdown_twin: https://hartwell-labs.pl/products.md
-last_generated: 2026-11-24
+last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
 
@@ -30,7 +30,7 @@ Security infrastructure
 
 ##### talus-process-monitor — product page & pricing
 
-Capabilities, sixty-second start, component licensing table, MSP batch program — checkout at $50/node.
+Capabilities, sixty-second start, component licensing table, MSP batch program — $100 per machine per year, $60/node from 10 machines.
 
 #### talus-process-monitor
 
@@ -52,6 +52,8 @@ Developer tools
 Operating systems
 
 #### Aurora
+
+#### Hartwell OS
 
 Labs & independent projects
 
@@ -119,7 +121,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - H1: _Products._ (krój 44–68px, `letter-spacing: -.02em`)
    - Lede (`--txt-2`, ~19px): _Ten public repositories and one proprietary platform, across six product lines. Public code is MIT licensed, source-first and built with CI; release assets on t_
 3. **Sekcja `#—`** — *(bez nagłówka)*
-   - Zawartość: 12 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
+   - Zawartość: 13 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
 4. **Footer** — tło `--bg-subtle`, kolumny: Products, Resources, Company (12 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
