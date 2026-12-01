@@ -602,7 +602,17 @@ def collect_pages() -> list[tuple[Path, str, str]]:
             stem = stem[: -len(".html")]
         slug = (stem + ".md") if stem else "index.md"
         out.append((f, url_path, slug))
-    return out
+
+    # Dwie strony mogą mapować na ten sam slug (np. /report/gov-ranking.html i
+    # /report/gov-ranking/index.html). Wtedy jedna nadpisuje drugą i --check
+    # zawsze zgłasza STALE. Wybieramy wersję z index.html, bo to ona jest pod
+    # kanonicznym adresem z ukośnikiem.
+    by_slug: dict[str, tuple[Path, str, str]] = {}
+    for entry in out:
+        slug = entry[2]
+        if slug not in by_slug or entry[0].name == "index.html":
+            by_slug[slug] = entry
+    return [(f, url_path, slug) for slug, (f, url_path, _) in by_slug.items()]
 
 
 def meta_of(root: Node) -> dict:

@@ -69,8 +69,6 @@ engine is MIT licensed: https://github.com/Hartwell-Labs/talus-process-monitor
   - markdown: `https://hartwell-labs.pl/pl/talus-process-monitor/lekki-edr.md`
 - [quantum-shield — post-quantum file encryption (ML-KEM-768 + AES-256-GCM) | Hartwell Labs](https://hartwell-labs.pl/quantum-shield/): Files encrypted for the post-quantum era.
   - markdown: `https://hartwell-labs.pl/quantum-shield.md`
-- [2,229 US government domains checked - SPF, DMARC, CAA as published](https://hartwell-labs.pl/report/gov-ranking.html): 2,229 US government domains, checked from the outside
-  - markdown: `https://hartwell-labs.pl/report/gov-ranking.md`
 - [scryer-core — intelligence platform | Hartwell Labs](https://hartwell-labs.pl/scryer-core/): Lead intelligence, built in-house.
   - markdown: `https://hartwell-labs.pl/scryer-core.md`
 - [Payment received · Talus Enterprise | Hartwell Labs](https://hartwell-labs.pl/talus/aktywacja.html): Your Talus Process Monitor Enterprise licence is being issued. Download the binary, activate your key, and you are running.

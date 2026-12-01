@@ -1,12 +1,12 @@
 ---
 title: "2,229 US government domains checked - SPF, DMARC, CAA as published"
-url: https://hartwell-labs.pl/report/gov-ranking.html
+url: https://hartwell-labs.pl/report/gov-ranking/
 canonical: https://hartwell-labs.pl/report/gov-ranking/
 lang: en
-page_type: product
+page_type: report
 description: "Passive DNS audit of 2,229 US county and K-12 government domains. SPF, DMARC and CAA records exactly as published, confirmed against two independent resolvers. No scanning."
-source_html: https://hartwell-labs.pl/report/gov-ranking.html
-markdown_twin: https://hartwell-labs.pl/report/gov-ranking.html.md
+source_html: https://hartwell-labs.pl/report/gov-ranking/
+markdown_twin: https://hartwell-labs.pl/report/gov-ranking.md
 last_generated: 2026-12-01
 generator: tools/build-ai-pages.py
 ---
@@ -269,7 +269,7 @@ Showing the 200 highest-risk of 1,557 domains with a mail-authentication gap. Th
 
 One domain, written up properly — every gap, the exact record to paste, the order it is safe to apply them in, and a free re-verification after your DNS provider makes the changes.
 
-Hartwell Labs · Szczecin, Poland · contact@hartwell-labs.pl
+ Hartwell Labs · Szczecin, Poland · contact@hartwell-labs.pl
 
 Data collected 2026-10-03. Passive DNS only: MX, TXT and CAA lookups against public resolvers.
 No scanning, no port probing, no login to anyone's DNS panel. Records change — re-run before
