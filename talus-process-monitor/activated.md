@@ -61,7 +61,7 @@ Deployment guideProduct page
 
 You reached this page directly, without a payment link. If you have already paid, the key comes by email. If you are here to buy:
 
-Buy Talus Enterprise · single machine
+Buy Talus Enterprise · $100 / machine / yearPay in PLN — 400 PLN
 
 ---
 ## Visual specification

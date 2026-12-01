@@ -14,6 +14,33 @@
 const RAW_BASE = "https://raw.githubusercontent.com/Hartwell-Labs/hartwell-labs.github.io/main";
 const APEX = "hartwell-labs.pl";
 
+/* ---------------------------------------------------------------- meets
+   Private meeting links. /meets/ is a permanently available gate; each
+   meeting page has its own expiry. The access key is not stored here: only
+   its SHA-256 hash lives in the Worker secret MEETS_KEY_HASH. Sessions are
+   signed with MEETS_SESSION_SECRET and are invalidated when the key hash
+   changes (weekly rotation). */
+const MEETS = {
+  testarmy: {
+    slug: "TestArmy",
+    title: "TestArmy",
+    when: "Wednesday, 2 December 2026 · 09:30–10:00 CET",
+    expiresAt: "2026-12-03T23:59:59+01:00",
+    meetUrl: "https://meet.google.com/bdg-sbge-pds",
+    calendarUrl: "https://calendar.app.google/SW41492QK8tw6PuC7",
+  },
+};
+const MEET_BY_PATH = new Map(Object.values(MEETS).map((m) => [`/meets/${m.slug}`, m]));
+const MEET_BY_SLUG = new Map(Object.values(MEETS).map((m) => [m.slug.toLowerCase(), m]));
+const MEETS_COOKIE = "hl_meets";
+const MEETS_SESSION_TTL = 12 * 60 * 60; // 12 hours
+
+const MEETS_V2_COOKIE = "hl_meets_v2";
+const MEETS_V2_PATH = "/meets/v2";
+const MEETS_V2_SESSION_TTL = 12 * 60 * 60; // 12 hours
+const MEETS_V2_ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
+const MEETS_V2_SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
+
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".htm": "text/html; charset=utf-8",
@@ -164,6 +191,640 @@ a{color:#7aa2f7}
   });
 }
 
+/* ---------------------------------------------------------------- meets UI */
+
+const MEET_NO_STORE = {
+  "cache-control": "no-store",
+  "referrer-policy": "no-referrer",
+  "x-robots-tag": "noindex, nofollow",
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[ch]);
+}
+
+function meetHeaders(extra = {}) {
+  return { "content-type": "text/html; charset=utf-8", ...MEET_NO_STORE, ...extra };
+}
+
+function meetPage(request, body, status = 200) {
+  return new Response(request.method === "HEAD" ? null : body, {
+    status,
+    headers: meetHeaders(),
+  });
+}
+
+function meetRedirect(request, location, status = 303, extra = {}) {
+  return new Response(request.method === "HEAD" ? null : "", {
+    status,
+    headers: { ...MEET_NO_STORE, location, ...extra },
+  });
+}
+
+function meetShell(title, body, headExtra = "") {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0e14">
+<title>${escapeHtml(title)} &middot; Hartwell Labs</title>
+${headExtra}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 0 auto}
+.meet-top{border-bottom:1px solid var(--border);background:var(--bg)}
+.meet-top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.meet-tag{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--txt-3)}
+.meet-footer{border-top:1px solid var(--border);background:var(--bg-subtle);padding:22px 0}
+.meet-footer-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ font-size:12.5px;color:var(--txt-3)}
+.meet-footer-in a{color:var(--txt-2);text-decoration:none}
+.meet-footer-in a:hover{color:var(--txt)}
+.meet-form{max-width:620px;padding:26px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.meet-form label{display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--txt-2)}
+.meet-form input[type=password]{width:100%;height:46px;padding:0 14px;border:1px solid var(--border-strong);
+ border-radius:8px;background:var(--bg);color:var(--txt);
+ font:16px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.meet-form input[type=password]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.meet-form .btn{margin-top:16px;border:0;cursor:pointer;font-family:inherit}
+.meet-error{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--red);border-radius:0 7px 7px 0;
+ background:var(--red-soft);color:var(--red);font-size:14px}
+.meet-note{margin-top:16px;max-width:620px;color:var(--txt-3);font-size:13.5px}
+.meet-note a{color:var(--accent);text-decoration:none;font-weight:600}
+.meet-note a:hover{text-decoration:underline}
+.meet-next{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ max-width:620px;margin-bottom:24px;padding:16px 18px;border:1px solid var(--border);
+ border-radius:10px;background:var(--bg-subtle)}
+.meet-next span{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3)}
+.meet-next strong{font-size:15px;font-weight:600;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="meet-top">
+  <div class="container meet-top-in">
+    <a class="logo" href="/">
+      <svg width="22" height="22" viewBox="0 0 46 46" aria-hidden="true">
+        <path d="M23,2 L42,13 L42,33 L23,44 L4,33 L4,13 Z" fill="none" stroke="#4f46e5" stroke-width="3.4" stroke-linejoin="round"/>
+        <polyline points="13,26 19,26 22,17 26,29 29,24 33,24" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Hartwell Labs
+    </a>
+    <span class="meet-tag">Private meeting access</span>
+  </div>
+</div>
+<main>
+${body}
+</main>
+<div class="meet-footer">
+  <div class="container meet-footer-in">
+    <span>© 2026 Hartwell Labs</span>
+    <span>Need help? <a href="mailto:contact@hartwell-labs.pl">contact@hartwell-labs.pl</a></span>
+  </div>
+</div>
+</body>
+</html>`;
+}
+
+function meetLoginPage(request, next, error = "") {
+  const body = `<div class="container hero" style="padding-bottom:32px">
+  <div class="eyebrow">Private meetings</div>
+  <h1>Meetings, <span class="dim">by invitation.</span></h1>
+  <p class="lede">Enter the 29-character access key from your invitation to open the private meeting area.</p>
+</div>
+<section style="padding-top:0;padding-bottom:88px">
+  <div class="container">
+    <form class="meet-form" method="post" action="/meets/auth">
+      <input type="hidden" name="next" value="${escapeHtml(next)}">
+      <label for="key">Access key</label>
+      <input id="key" name="key" type="password" inputmode="text" autocomplete="off"
+             autocapitalize="off" spellcheck="false" minlength="29" maxlength="29"
+             placeholder="29 characters" required autofocus>
+      <button class="btn btn-primary" type="submit">Unlock meeting area</button>
+      ${error ? `<p class="meet-error" role="alert">${escapeHtml(error)}</p>` : ""}
+    </form>
+    <p class="meet-note">Keys rotate weekly. If your key stopped working, request the current one from your contact at Hartwell Labs.</p>
+  </div>
+</section>`;
+  return meetPage(request, meetShell("Private meetings", body), error ? 403 : 200);
+}
+
+function meetIndexPage(request) {
+  const now = Date.now();
+  const cards = Object.values(MEETS)
+    .map((m) => {
+      const live = now <= Date.parse(m.expiresAt);
+      const inner = `<div class="row">
+  <h4>${escapeHtml(m.title)}</h4>
+  <span class="badge ${live ? "ok" : "crit"}">${live ? "Available" : "Expired"}</span>
+</div>
+<p>${escapeHtml(m.when)}</p>
+${live ? `<div class="prod-links"><span class="src">Open ${escapeHtml(m.title)} →</span></div>` : `<p class="meet-note" style="margin-top:10px">This meeting link expired on 3 December 2026 at 23:59 CET.</p>`}`;
+      return live
+        ? `<a class="prod" href="/meets/${escapeHtml(m.slug)}">${inner}</a>`
+        : `<div class="prod">${inner}</div>`;
+    })
+    .join("\n");
+
+  const body = `<div class="container hero" style="padding-bottom:32px">
+  <div class="eyebrow">Private meetings</div>
+  <h1>Meetings</h1>
+  <p class="lede">Private links for scheduled calls. Every meeting still requires the current access key.</p>
+</div>
+<section style="padding-top:0;padding-bottom:88px">
+  <div class="container">
+    <div class="prod-grid" style="max-width:760px">
+${cards}
+    </div>
+    <p class="meet-note">The <code>/meets/</code> area does not expire. Individual meeting links do.</p>
+  </div>
+</section>`;
+  return meetPage(request, meetShell("Meetings", body));
+}
+
+function meetAccessPage(request, meeting) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Access granted</div>
+  <h1>Opening <span class="dim">${escapeHtml(meeting.title)}.</span></h1>
+  <p class="lede">Your key is valid. Google Meet will open in a moment.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="${escapeHtml(meeting.meetUrl)}" rel="noopener noreferrer">Open Google Meet now</a>
+    <a class="btn btn-secondary" href="/meets/">All meetings</a>
+  </div>
+  <p class="meet-note">If the meeting does not open automatically, use the button above. Calendar: <a href="${escapeHtml(meeting.calendarUrl)}" rel="noopener noreferrer">add to calendar</a>.</p>
+</div>`;
+  return meetPage(
+    request,
+    meetShell(
+      `Opening ${meeting.title}`,
+      body,
+      `<meta http-equiv="refresh" content="2;url=${escapeHtml(meeting.meetUrl)}">`,
+    ),
+    200,
+  );
+}
+
+function meetExpiredPage(request, meeting) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Link expired</div>
+  <h1>This meeting link has expired.</h1>
+  <p class="lede">${escapeHtml(meeting.title)} was available until 3 December 2026, 23:59 CET. The meeting area itself is still online.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/meets/">Back to meetings</a>
+  </div>
+  <p class="meet-note">If you need access again, request a fresh link from your contact at Hartwell Labs.</p>
+</div>`;
+  return meetPage(request, meetShell("Link expired", body), 410);
+}
+
+function meetNotFoundPage(request) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">404</div>
+  <h1>Meeting not found.</h1>
+  <p class="lede">That meeting does not exist or its address has changed.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/meets/">Back to meetings</a>
+  </div>
+</div>`;
+  return meetPage(request, meetShell("Meeting not found", body), 404);
+}
+
+function b64urlEncode(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function b64urlDecode(value) {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (value.length % 4)) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function constantTimeEqual(left, right) {
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i += 1) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
+}
+
+async function hmacKey(secret, usages) {
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    usages,
+  );
+}
+
+async function issueMeetSession(keyHash, secret) {
+  const payload = b64urlEncode(
+    new TextEncoder().encode(
+      JSON.stringify({
+        v: keyHash.slice(0, 12),
+        exp: Math.floor(Date.now() / 1000) + MEETS_SESSION_TTL,
+      }),
+    ),
+  );
+  const signature = b64urlEncode(
+    new Uint8Array(
+      await crypto.subtle.sign("HMAC", await hmacKey(secret, ["sign"]), new TextEncoder().encode(payload)),
+    ),
+  );
+  return `${MEETS_COOKIE}=${payload}.${signature}; Path=/meets; HttpOnly; Secure; SameSite=Lax; Max-Age=${MEETS_SESSION_TTL}`;
+}
+
+function meetCookie(request, cookieName = MEETS_COOKIE) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === cookieName) return rest.join("=");
+  }
+  return null;
+}
+
+async function hasMeetSession(request, keyHash, secret) {
+  const cookie = meetCookie(request);
+  if (!cookie) return false;
+  const dot = cookie.lastIndexOf(".");
+  if (dot <= 0) return false;
+  const payload = cookie.slice(0, dot);
+  const signature = cookie.slice(dot + 1);
+  try {
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      await hmacKey(secret, ["verify"]),
+      b64urlDecode(signature),
+      new TextEncoder().encode(payload),
+    );
+    if (!valid) return false;
+    const data = JSON.parse(new TextDecoder().decode(b64urlDecode(payload)));
+    return data.v === keyHash.slice(0, 12) && Number(data.exp) > Math.floor(Date.now() / 1000);
+  } catch {
+    return false;
+  }
+}
+
+async function handleMeetAuth(request, env) {
+  if (request.method !== "POST") return meetRedirect(request, "/meets/", 303);
+  let form;
+  try {
+    form = new URLSearchParams(await request.text());
+  } catch {
+    return meetLoginPage(request, "/meets/", "Invalid request.");
+  }
+  const nextRaw = form.get("next") || "/meets/";
+  const next = nextRaw === "/meets/" || MEET_BY_PATH.has(nextRaw) ? nextRaw : "/meets/";
+  const key = (form.get("key") || "").trim();
+  if (key.length !== 29) return meetLoginPage(request, next, "Invalid access key.");
+  const hash = await sha256Hex(key);
+  if (!constantTimeEqual(hash, env.MEETS_KEY_HASH)) return meetLoginPage(request, next, "Invalid access key.");
+  const cookie = await issueMeetSession(env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET);
+  return meetRedirect(request, next, 303, { "set-cookie": cookie });
+}
+
+async function handleMeets(request, env, url) {
+  const path = url.pathname;
+  if (path !== "/meets" && !path.startsWith("/meets/")) return null;
+
+  if (path === MEETS_V2_PATH || path.startsWith(`${MEETS_V2_PATH}/`)) {
+    return handleMeetsV2(request, env, url);
+  }
+
+  if (!env.MEETS_KEY_HASH || !env.MEETS_SESSION_SECRET) {
+    return meetPage(request, meetShell("Meetings unavailable", `<p class="eyebrow">Configuration</p><h1>Meetings are not configured.</h1><p class="lede">The access gate has no key set. Ask Hartwell Labs to finish the setup.</p>`), 503);
+  }
+
+  if (path === "/meets") return meetRedirect(request, "/meets/", 301);
+
+  if (path === "/meets/") {
+    if (request.method !== "GET" && request.method !== "HEAD") return meetRedirect(request, "/meets/", 303);
+    if (!(await hasMeetSession(request, env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET))) {
+      return meetLoginPage(request, "/meets/");
+    }
+    return meetIndexPage(request);
+  }
+
+  if (path === "/meets/auth") return handleMeetAuth(request, env);
+
+  if (path.endsWith("/")) return meetRedirect(request, path.slice(0, -1), 301);
+
+  const meeting = MEET_BY_SLUG.get(path.slice("/meets/".length).toLowerCase());
+  if (!meeting) return meetNotFoundPage(request);
+
+  if (Date.now() > Date.parse(meeting.expiresAt)) return meetExpiredPage(request, meeting);
+
+  if (!(await hasMeetSession(request, env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET))) {
+    return meetLoginPage(request, `/meets/${meeting.slug}`);
+  }
+
+  return meetAccessPage(request, meeting);
+}
+
+/* -------------------------------------------------------------- meets v2
+   Partner portal. Each partner has one 29-character key and sees only the
+   meetings assigned to that partner. The plaintext keys never reach the
+   Worker: MEETS_V2_PARTNERS contains SHA-256 hashes, and the session cookie
+   is signed separately from the v1 cookie. */
+function meetV2Config(env) {
+  if (!env.MEETS_V2_PARTNERS) return null;
+  let parsed;
+  try {
+    parsed = JSON.parse(env.MEETS_V2_PARTNERS);
+  } catch {
+    return null;
+  }
+  const list = Array.isArray(parsed) ? parsed : parsed?.partners;
+  if (!Array.isArray(list)) return null;
+
+  const ids = new Set();
+  const partners = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const id = String(item.id || "").trim().toLowerCase();
+    const name = String(item.name || "").trim();
+    const keyHash = String(item.keyHash || "").trim().toLowerCase();
+    if (!MEETS_V2_ID.test(id) || ids.has(id) || !name || name.length > 80) continue;
+    if (!/^[a-f0-9]{64}$/.test(keyHash)) continue;
+
+    const slugs = new Set();
+    const meetings = [];
+    for (const meeting of Array.isArray(item.meetings) ? item.meetings : []) {
+      if (!meeting || typeof meeting !== "object") continue;
+      const slug = String(meeting.slug || "").trim().toLowerCase();
+      const title = String(meeting.title || "").trim();
+      const when = String(meeting.when || "").trim();
+      const expiresAt = String(meeting.expiresAt || "").trim();
+      const meetUrl = String(meeting.meetUrl || "").trim();
+      const calendarUrl = String(meeting.calendarUrl || "").trim();
+      if (!MEETS_V2_SLUG.test(slug) || slugs.has(slug) || !title || !when) continue;
+      if (!Number.isFinite(Date.parse(expiresAt))) continue;
+      if (!meetUrl.startsWith("https://meet.google.com/")) continue;
+      if (calendarUrl && !calendarUrl.startsWith("https://calendar.app.google/")) continue;
+      slugs.add(slug);
+      meetings.push({ slug, title, when, expiresAt, meetUrl, calendarUrl });
+    }
+
+    ids.add(id);
+    partners.push({
+      id,
+      name,
+      keyHash,
+      nextAvailable: String(item.nextAvailable || "To be confirmed").trim().slice(0, 80),
+      meetings,
+    });
+  }
+  return partners.length ? partners : null;
+}
+
+async function issueMeetV2Session(partner, secret) {
+  const payload = b64urlEncode(
+    new TextEncoder().encode(
+      JSON.stringify({
+        p: partner.id,
+        v: partner.keyHash.slice(0, 12),
+        exp: Math.floor(Date.now() / 1000) + MEETS_V2_SESSION_TTL,
+      }),
+    ),
+  );
+  const signature = b64urlEncode(
+    new Uint8Array(
+      await crypto.subtle.sign(
+        "HMAC",
+        await hmacKey(secret, ["sign"]),
+        new TextEncoder().encode(`meets-v2.${payload}`),
+      ),
+    ),
+  );
+  return `${MEETS_V2_COOKIE}=${payload}.${signature}; Path=${MEETS_V2_PATH}; HttpOnly; Secure; SameSite=Lax; Max-Age=${MEETS_V2_SESSION_TTL}`;
+}
+
+async function meetV2Partner(request, secret, partners) {
+  const cookie = meetCookie(request, MEETS_V2_COOKIE);
+  if (!cookie) return null;
+  const dot = cookie.lastIndexOf(".");
+  if (dot <= 0) return null;
+  const payload = cookie.slice(0, dot);
+  const signature = cookie.slice(dot + 1);
+  try {
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      await hmacKey(secret, ["verify"]),
+      b64urlDecode(signature),
+      new TextEncoder().encode(`meets-v2.${payload}`),
+    );
+    if (!valid) return null;
+    const data = JSON.parse(new TextDecoder().decode(b64urlDecode(payload)));
+    if (Number(data.exp) <= Math.floor(Date.now() / 1000)) return null;
+    const partner = partners.find((item) => item.id === data.p);
+    if (!partner || data.v !== partner.keyHash.slice(0, 12)) return null;
+    return partner;
+  } catch {
+    return null;
+  }
+}
+
+function meetV2Next(value) {
+  const raw = String(value || "");
+  const prefix = `${MEETS_V2_PATH}/`;
+  if (raw === prefix) return raw;
+  if (!raw.startsWith(prefix)) return prefix;
+  const slug = raw.slice(prefix.length);
+  return MEETS_V2_SLUG.test(slug) ? `${prefix}${slug.toLowerCase()}` : prefix;
+}
+
+function meetV2LoginPage(request, next, error = "") {
+  const body = `<div class="container hero" style="padding-bottom:32px">
+  <div class="eyebrow">Partner area</div>
+  <h1>Partner meetings.</h1>
+  <p class="lede">Enter the access key from your Hartwell Labs invitation. Each partner has a separate key and sees only their own meetings.</p>
+</div>
+<section style="padding-top:0;padding-bottom:88px">
+  <div class="container">
+    <form class="meet-form" method="post" action="${MEETS_V2_PATH}/auth">
+      <input type="hidden" name="next" value="${escapeHtml(next)}">
+      <label for="key">Partner access key</label>
+      <input id="key" name="key" type="password" inputmode="text" autocomplete="off"
+             autocapitalize="off" spellcheck="false" minlength="29" maxlength="29"
+             placeholder="29 characters" required autofocus>
+      <button class="btn btn-primary" type="submit">Unlock partner area</button>
+      ${error ? `<p class="meet-error" role="alert">${escapeHtml(error)}</p>` : ""}
+    </form>
+    <p class="meet-note">One key belongs to one partner. A key cannot open another partner's meeting list.</p>
+  </div>
+</section>`;
+  return meetPage(request, meetShell("Partner meetings", body), error ? 403 : 200);
+}
+
+function meetV2IndexPage(request, partner) {
+  const now = Date.now();
+  const cards = partner.meetings
+    .map((meeting) => {
+      const live = now <= Date.parse(meeting.expiresAt);
+      const inner = `<div class="row">
+  <h4>${escapeHtml(meeting.title)}</h4>
+  <span class="badge ${live ? "ok" : "crit"}">${live ? "Available" : "Expired"}</span>
+</div>
+<p>${escapeHtml(meeting.when)}</p>
+${live ? `<div class="prod-links"><span class="src">Open meeting →</span></div>` : `<p class="meet-note" style="margin-top:10px">This meeting link expired.</p>`}`;
+      return live
+        ? `<a class="prod" href="${MEETS_V2_PATH}/${escapeHtml(meeting.slug)}">${inner}</a>`
+        : `<div class="prod">${inner}</div>`;
+    })
+    .join("\n");
+
+  const body = `<div class="container hero" style="padding-bottom:32px">
+  <div class="eyebrow">Partner area</div>
+  <h1>${escapeHtml(partner.name)}</h1>
+  <p class="lede">Your meetings with Hartwell Labs. Only meetings assigned to this partner are visible.</p>
+</div>
+<section style="padding-top:0;padding-bottom:88px">
+  <div class="container">
+    <div class="meet-next">
+      <span>Next available slot</span>
+      <strong>${escapeHtml(partner.nextAvailable || "To be confirmed")}</strong>
+    </div>
+    ${cards ? `<div class="prod-grid" style="max-width:760px">
+${cards}
+    </div>` : `<p class="meet-note">No meetings are assigned to this partner yet.</p>`}
+    <p class="meet-note">Only meetings assigned to ${escapeHtml(partner.name)} are shown here.</p>
+  </div>
+</section>`;
+  return meetPage(request, meetShell(partner.name, body));
+}
+
+function meetV2AccessPage(request, partner, meeting) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Access granted</div>
+  <h1>Opening <span class="dim">${escapeHtml(meeting.title)}.</span></h1>
+  <p class="lede">Your key is valid for ${escapeHtml(partner.name)}. Google Meet will open in a moment.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="${escapeHtml(meeting.meetUrl)}" rel="noopener noreferrer">Open Google Meet now</a>
+    <a class="btn btn-secondary" href="${MEETS_V2_PATH}/">All meetings</a>
+  </div>
+  <p class="meet-note">If the meeting does not open automatically, use the button above.${meeting.calendarUrl ? ` Calendar: <a href="${escapeHtml(meeting.calendarUrl)}" rel="noopener noreferrer">add to calendar</a>.` : ""}</p>
+</div>`;
+  return meetPage(
+    request,
+    meetShell(
+      `Opening ${meeting.title}`,
+      body,
+      `<meta http-equiv="refresh" content="2;url=${escapeHtml(meeting.meetUrl)}">`,
+    ),
+    200,
+  );
+}
+
+function meetV2ExpiredPage(request, meeting) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Link expired</div>
+  <h1>This meeting link has expired.</h1>
+  <p class="lede">${escapeHtml(meeting.title)} is no longer available. The partner area itself is still online.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="${MEETS_V2_PATH}/">Back to meetings</a>
+  </div>
+  <p class="meet-note">If you need access again, request a fresh link from your contact at Hartwell Labs.</p>
+</div>`;
+  return meetPage(request, meetShell("Link expired", body), 410);
+}
+
+function meetV2NotFoundPage(request) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">404</div>
+  <h1>Meeting not found.</h1>
+  <p class="lede">That meeting does not exist or is not assigned to your partner account.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="${MEETS_V2_PATH}/">Back to meetings</a>
+  </div>
+</div>`;
+  return meetPage(request, meetShell("Meeting not found", body), 404);
+}
+
+function meetV2UnavailablePage(request) {
+  const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Configuration</div>
+  <h1>Partner meetings are not configured.</h1>
+  <p class="lede">The partner area has no keys set. Ask Hartwell Labs to finish the setup.</p>
+</div>`;
+  return meetPage(request, meetShell("Partner meetings unavailable", body), 503);
+}
+
+async function handleMeetV2Auth(request, env, partners) {
+  if (request.method !== "POST") return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+  let form;
+  try {
+    form = new URLSearchParams(await request.text());
+  } catch {
+    return meetV2LoginPage(request, `${MEETS_V2_PATH}/`, "Invalid request.");
+  }
+  const next = meetV2Next(form.get("next"));
+  const key = (form.get("key") || "").trim();
+  if (key.length !== 29) return meetV2LoginPage(request, next, "Invalid access key.");
+
+  const hash = await sha256Hex(key);
+  let partner = null;
+  for (const candidate of partners) {
+    if (constantTimeEqual(hash, candidate.keyHash)) partner = candidate;
+  }
+  if (!partner) return meetV2LoginPage(request, next, "Invalid access key.");
+
+  const cookie = await issueMeetV2Session(partner, env.MEETS_SESSION_SECRET);
+  return meetRedirect(request, next, 303, { "set-cookie": cookie });
+}
+
+async function handleMeetsV2(request, env, url) {
+  const path = url.pathname;
+  if (!env.MEETS_SESSION_SECRET) return meetV2UnavailablePage(request);
+  const partners = meetV2Config(env);
+  if (!partners) return meetV2UnavailablePage(request);
+
+  if (path === MEETS_V2_PATH) return meetRedirect(request, `${MEETS_V2_PATH}/`, 301);
+  if (path === `${MEETS_V2_PATH}/auth`) return handleMeetV2Auth(request, env, partners);
+
+  if (path === `${MEETS_V2_PATH}/`) {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+    }
+    const partner = await meetV2Partner(request, env.MEETS_SESSION_SECRET, partners);
+    if (!partner) return meetV2LoginPage(request, `${MEETS_V2_PATH}/`);
+    return meetV2IndexPage(request, partner);
+  }
+
+  if (path.endsWith("/")) return meetRedirect(request, path.slice(0, -1), 301);
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+  }
+
+  const slug = path.slice(MEETS_V2_PATH.length + 1).toLowerCase();
+  if (!MEETS_V2_SLUG.test(slug)) return meetV2NotFoundPage(request);
+
+  const partner = await meetV2Partner(request, env.MEETS_SESSION_SECRET, partners);
+  if (!partner) return meetV2LoginPage(request, `${MEETS_V2_PATH}/${slug}`);
+
+  const meeting = partner.meetings.find((item) => item.slug === slug);
+  if (!meeting) return meetV2NotFoundPage(request);
+  if (Date.now() > Date.parse(meeting.expiresAt)) return meetV2ExpiredPage(request, meeting);
+  return meetV2AccessPage(request, partner, meeting);
+}
+
 // Outbound fetches to raw.githubusercontent are cached by the edge under
 // raw's own max-age, and a zone purge does not reach them — so a commit could
 // sit unpublished for however long that TTL was. BUILD_ID is evaluated once
@@ -282,6 +943,9 @@ export default {
       url.hostname = APEX;
       return secure(Response.redirect(url.toString(), 301));
     }
+
+    const meets = await handleMeets(request, env, url);
+    if (meets) return secure(meets);
 
     if (request.method !== "GET" && request.method !== "HEAD") {
       return secure(new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } }));
