@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-yTPQsJIPZN5f5p9+UYN/Hs/HdaX2rxRDisojGvJ40Ro='; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action https://buy.polar.sh; frame-ancestors 'none'" />
 <title>talu&#115;-process-monitor — Behavioral ransomware detection &amp; response for Linux | Hartwell Labs</title>
-<meta name="description" content="Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $50 per machine per year; $30 from 10 machines." />
+<meta name="description" content="Behavioral ransomware detection with instant response for Linux fleets. eBPF-based, ~280k events/sec, seccomp and Landlock self-sandboxing, one static binary. $100 per machine per year; $60 from 10 machines." />
 <link rel="canonical" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <link rel="alternate" hreflang="en" href="https://hartwell-labs.pl/talus-process-monitor/" />
 <link rel="alternate" hreflang="pl" href="https://hartwell-labs.pl/pl/talus-process-monitor/" />
@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="talu&#115;-process-monitor — Hartwell Labs" />
 <meta name="twitter:description" content="eBPF behavioral ransomware detection for Linux fleets. per-machine licensing, self-hosted." />
 <meta name="twitter:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"talus-process-monitor","operatingSystem":"Linux","applicationCategory":"SecurityApplication","offers":[{"@type":"Offer","name":"Enterprise","description":"One key per machine, one year of updates","price":"50","priceCurrency":"USD","url":"https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09"},{"@type":"Offer","name":"Enterprise Fleet","description":"30 USD per machine per year, minimum 10 machines","price":"300","priceCurrency":"USD","url":"https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07"}],"author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"talus-process-monitor","operatingSystem":"Linux","applicationCategory":"SecurityApplication","offers":[{"@type":"Offer","name":"Enterprise","description":"One key per machine, one year of updates","price":"100","priceCurrency":"USD","url":"https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b"},{"@type":"Offer","name":"Enterprise Fleet","description":"60 USD per machine per year, minimum 10 machines","price":"600","priceCurrency":"USD","url":"https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c"}],"author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -58,12 +58,12 @@
   guardrailed, whitelist-aware, and never at the cost of the host. One static binary. No kernel
   modules. No telemetry.</p>
   <div class="hero-actions">
-    <button type="button" class="btn btn-primary buy-btn" data-tier="single" data-fallback="https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09">Buy &mdash; <span class="buy-amount">1 machine</span></button>
+    <button type="button" class="btn btn-primary buy-btn" data-tier="single" data-fallback="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Buy &mdash; <span class="buy-amount">1 machine</span></button>
     <a class="btn btn-secondary trial-link" href="mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201">Try 14 days free</a>
     <a class="btn btn-secondary" href="/docs#talus">Deployment guide</a>
     <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/talus-process-monitor">Source ↗</a>
   </div>
-  <p style="margin-top:14px; color:var(--txt-3); font-size:13.5px;">$50 per machine per year &middot; fleet tier from $30 &middot; one key per machine, delivered by email on payment &middot; VAT invoice &middot; or <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent)">request a quote by email</a></p>
+  <p style="margin-top:14px; color:var(--txt-3); font-size:13.5px;">$100 per machine per year &middot; fleet tier from $60 &middot; one key per machine, delivered by email on payment &middot; VAT invoice &middot; or <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent)">request a quote by email</a></p>
 </div>
 
 <div class="stats">
@@ -178,7 +178,7 @@
         <tr><td>No Kubernetes required</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
         <tr><td>Standalone (no sidecar)</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
         <tr><td>Setup time</td><td>5 min</td><td>CLI only</td><td>30+ min</td><td>30+ min</td></tr>
-        <tr><td>Price / year</td><td>$50</td><td>Free</td><td>Free–$500+</td><td>Free–$500+</td></tr>
+        <tr><td>Price / year</td><td>$100</td><td>Free</td><td>Free–$500+</td><td>Free–$500+</td></tr>
         <tr><td>Privacy (no cloud)</td><td>✅</td><td>✅</td><td>⚠️</td><td>⚠️</td></tr>
       </tbody>
     </table>
@@ -195,7 +195,7 @@
     <div class="faq">
       <details><summary>How is Talus different from Falco or Tetragon?</summary><p>Talus is built for standalone Linux servers, not Kubernetes. No sidecars, no cluster, no Helm charts — deploy one binary and monitor.</p></details>
       <details><summary>What are the system requirements?</summary><p>Linux kernel 5.8+ with BTF enabled. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Root for eBPF attachment. Minimal RAM/CPU overhead.</p></details>
-      <details><summary>How does licensing work?</summary><p>Single: one server, $50 / 200 PLN per year. Fleet: per-node, minimum 10 nodes ($30 / 117 PLN per node/year). Annual subscription, instant activation, cancel anytime.</p></details>
+      <details><summary>How does licensing work?</summary><p>Single: one server, $100 / 400 PLN per year. Fleet: per-node, minimum 10 nodes ($60 / 234 PLN per node/year). Annual subscription, instant activation, cancel anytime.</p></details>
       <details><summary>Can I try before buying?</summary><p>Yes — a 30-day Enterprise trial starts automatically on first run, no credit card. Need longer? <a href="mailto:metaforicmail@proton.me?subject=Talus%20extended%20trial" style="color:var(--accent)">Ask for 14 more days</a>.</p></details>
       <details><summary>Is my data sent to the cloud?</summary><p>No. Talus runs entirely on your servers. The optional fleet dashboard aggregates from your own nodes — no third-party servers.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>Stripe checkout — card payments globally, priced in USD or PLN.</p></details>
@@ -210,7 +210,7 @@
   "mainEntity":[
     {"@type":"Question","name":"How is Talus different from Falco or Tetragon?","acceptedAnswer":{"@type":"Answer","text":"Talus is built for standalone Linux servers, not Kubernetes. No sidecars, no cluster, no Helm."}},
     {"@type":"Question","name":"What are the system requirements?","acceptedAnswer":{"@type":"Answer","text":"Linux kernel 5.8+ with BTF. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Root for eBPF attachment."}},
-    {"@type":"Question","name":"How does licensing work?","acceptedAnswer":{"@type":"Answer","text":"Single: $50/200 PLN per year one server. Fleet: $30/117 PLN per node, min 10 nodes. Annual, cancel anytime."}},
+    {"@type":"Question","name":"How does licensing work?","acceptedAnswer":{"@type":"Answer","text":"Single: $100/400 PLN per year one server. Fleet: $60/234 PLN per node, min 10 nodes. Annual, cancel anytime."}},
     {"@type":"Question","name":"Can I try before buying?","acceptedAnswer":{"@type":"Answer","text":"30-day Enterprise trial starts on first run, no card. Extended trial on request."}},
     {"@type":"Question","name":"Is my data sent to the cloud?","acceptedAnswer":{"@type":"Answer","text":"No. Talus runs entirely on your servers. No third-party servers."}}
   ]
@@ -235,8 +235,8 @@
     <div class="two-col">
         <div class="pricing">
           <div class="head">
-            <div class="amount">$50<small> / machine / year</small></div>
-            <div class="price-notice"><strong>Valid from 16 Nov through 30 Nov 2026.</strong> New price from 1 Dec 2026: <b>$100 / machine / year</b>.</div>
+            <div class="amount">$100<small> / machine / year</small></div>
+            <div class="price-notice"><strong>Effective from 1 Dec 2026.</strong> Previous price was $50 / machine / year.</div>
             <p style="color:var(--txt-2); font-size:14.5px; margin-top:6px;">Enterprise tier &mdash; one key per machine, one year of updates.</p>
           </div>
           <ul>
@@ -248,12 +248,12 @@
             <li>Email support &mdash; 48h business-day response</li>
             <li>Detection engine stays MIT, forever</li>
           </ul>
-          <div style="padding:0 30px 30px;"><button type="button" class="btn btn-primary buy-btn" style="width:100%; justify-content:center;" data-tier="single" data-fallback="https://buy.stripe.com/eVq3cw5Wa3PG5Opd232Fa09">Checkout &mdash; <span class="buy-amount">1 machine</span></button><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">or request a quote / invoice by email</a></div></div>
+          <div style="padding:0 30px 30px;"><button type="button" class="btn btn-primary buy-btn" style="width:100%; justify-content:center;" data-tier="single" data-fallback="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Checkout &mdash; <span class="buy-amount">1 machine</span></button><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">or request a quote / invoice by email</a></div></div>
         </div>
         <div class="pricing">
           <div class="head">
-            <div class="amount">$30<small> / machine / year</small></div>
-            <div class="price-notice"><strong>Valid from 16 Nov through 30 Nov 2026.</strong> New price from 1 Dec 2026: <b>$60 / machine / year</b> (min. 10 machines).</div>
+            <div class="amount">$60<small> / machine / year</small></div>
+            <div class="price-notice"><strong>Effective from 1 Dec 2026.</strong> Previous price was $30 / machine / year (min. 10 machines).</div>
             <p style="color:var(--txt-2); font-size:14.5px; margin-top:6px;">Enterprise Fleet &mdash; the same features, minimum 10 machines.</p>
           </div>
           <ul>
@@ -262,7 +262,7 @@
             <li>Each machine gets its own key, issued automatically on payment</li>
             <li>One subscription, one invoice, cancel or change size any time</li>
           </ul>
-          <div style="padding:0 30px 30px;"><button type="button" class="btn btn-primary buy-btn" style="width:100%; justify-content:center;" data-tier="fleet" data-fallback="https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07">Checkout &mdash; <span class="buy-amount">fleet $30/node</span></button><div style="text-align:center; margin-top:10px; font-size:13px; color:var(--txt-3);">10 machines or more: <a href="https://buy.stripe.com/dRmbJ270e5XO1y96DF2Fa07" style="color:var(--accent);">$30 / machine / year</a></div><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Fleet%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0ARenewal%20date%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">more than 500 machines, or net-30 &mdash; write to us</a></div></div>
+          <div style="padding:0 30px 30px;"><button type="button" class="btn btn-primary buy-btn" style="width:100%; justify-content:center;" data-tier="fleet" data-fallback="https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c">Checkout &mdash; <span class="buy-amount">fleet $60/node</span></button><div style="text-align:center; margin-top:10px; font-size:13px; color:var(--txt-3);">10 machines or more: <a href="https://buy.stripe.com/aFa00k4S685Wa4FbXZ2Fa0c" style="color:var(--accent);">$60 / machine / year</a></div><div style="text-align:center; margin-top:10px;"><a href="mailto:contact@hartwell-labs.pl?subject=Talus%20Fleet%20quote&amp;body=Machines%3A%0AHostnames%2FIP%3A%0ARenewal%20date%3A%0AProcurement%20process%3A%0A" style="color:var(--accent); font-size:13px;">more than 500 machines, or net-30 &mdash; write to us</a></div></div>
         </div>
     </div>
     <div class="two-col" style="margin-top:28px;">
@@ -290,7 +290,7 @@
           <tr><td>Source</td><td>Public, MIT</td></tr>
         </table>
         <h3 style="font-size:16px; margin:26px 0 10px;">MSPs &amp; resellers</h3>
-        <p style="color:var(--txt-2); font-size:14.5px;">Fleet tier starts at $30 per machine for 10 or more &mdash; your margin above that.
+        <p style="color:var(--txt-2); font-size:14.5px;">Fleet tier starts at $60 per machine for 10 or more &mdash; your margin above that.
         Write to <a href="mailto:important@hartwell-labs.pl" style="color:var(--accent)">important@hartwell-labs.pl</a>
         for the vendor order form &mdash; net-30 available on direct invoice.</p>
       </div>
