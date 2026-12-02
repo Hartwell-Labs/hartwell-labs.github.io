@@ -15,31 +15,16 @@ const RAW_BASE = "https://raw.githubusercontent.com/Hartwell-Labs/hartwell-labs.
 const APEX = "hartwell-labs.pl";
 
 /* ---------------------------------------------------------------- meets
-   Private meeting links. /meets/ is a permanently available gate; each
-   meeting page has its own expiry. The access key is not stored here: only
-   its SHA-256 hash lives in the Worker secret MEETS_KEY_HASH. Sessions are
-   signed with MEETS_SESSION_SECRET and are invalidated when the key hash
-   changes (weekly rotation). */
-const MEETS = {
-  testarmy: {
-    slug: "TestArmy",
-    title: "TestArmy",
-    when: "Wednesday, 2 December 2026 · 09:30–10:00 CET",
-    expiresAt: "2026-12-03T23:59:59+01:00",
-    meetUrl: "https://meet.google.com/bdg-sbge-pds",
-    calendarUrl: "https://calendar.app.google/SW41492QK8tw6PuC7",
-  },
-};
-const MEET_BY_PATH = new Map(Object.values(MEETS).map((m) => [`/meets/${m.slug}`, m]));
-const MEET_BY_SLUG = new Map(Object.values(MEETS).map((m) => [m.slug.toLowerCase(), m]));
+   Private meeting area. /meets/ is a permanently available gate; each
+   meeting page has its own expiry. Keys are not stored here: MEETS_PARTNERS
+   holds one SHA-256 hash per partner, so each partner sees only their own
+   meetings, and changing a key logs that partner out. Sessions are signed
+   with MEETS_SESSION_SECRET. A meeting may exist before its Meet link does. */
+const MEETS_PATH = "/meets";
 const MEETS_COOKIE = "hl_meets";
 const MEETS_SESSION_TTL = 12 * 60 * 60; // 12 hours
-
-const MEETS_V2_COOKIE = "hl_meets_v2";
-const MEETS_V2_PATH = "/meets/v2";
-const MEETS_V2_SESSION_TTL = 12 * 60 * 60; // 12 hours
-const MEETS_V2_ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
-const MEETS_V2_SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
+const MEETS_ID = /^[a-z0-9][a-z0-9-]{1,31}$/;
+const MEETS_SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -298,109 +283,6 @@ ${body}
 </html>`;
 }
 
-function meetLoginPage(request, next, error = "") {
-  const body = `<div class="container hero" style="padding-bottom:32px">
-  <div class="eyebrow">Private meetings</div>
-  <h1>Meetings, <span class="dim">by invitation.</span></h1>
-  <p class="lede">Enter the 29-character access key from your invitation to open the private meeting area.</p>
-</div>
-<section style="padding-top:0;padding-bottom:88px">
-  <div class="container">
-    <form class="meet-form" method="post" action="/meets/auth">
-      <input type="hidden" name="next" value="${escapeHtml(next)}">
-      <label for="key">Access key</label>
-      <input id="key" name="key" type="password" inputmode="text" autocomplete="off"
-             autocapitalize="off" spellcheck="false" minlength="29" maxlength="29"
-             placeholder="29 characters" required autofocus>
-      <button class="btn btn-primary" type="submit">Unlock meeting area</button>
-      ${error ? `<p class="meet-error" role="alert">${escapeHtml(error)}</p>` : ""}
-    </form>
-    <p class="meet-note">Keys rotate weekly. If your key stopped working, request the current one from your contact at Hartwell Labs.</p>
-  </div>
-</section>`;
-  return meetPage(request, meetShell("Private meetings", body), error ? 403 : 200);
-}
-
-function meetIndexPage(request) {
-  const now = Date.now();
-  const cards = Object.values(MEETS)
-    .map((m) => {
-      const live = now <= Date.parse(m.expiresAt);
-      const inner = `<div class="row">
-  <h4>${escapeHtml(m.title)}</h4>
-  <span class="badge ${live ? "ok" : "crit"}">${live ? "Available" : "Expired"}</span>
-</div>
-<p>${escapeHtml(m.when)}</p>
-${live ? `<div class="prod-links"><span class="src">Open ${escapeHtml(m.title)} →</span></div>` : `<p class="meet-note" style="margin-top:10px">This meeting link expired on 3 December 2026 at 23:59 CET.</p>`}`;
-      return live
-        ? `<a class="prod" href="/meets/${escapeHtml(m.slug)}">${inner}</a>`
-        : `<div class="prod">${inner}</div>`;
-    })
-    .join("\n");
-
-  const body = `<div class="container hero" style="padding-bottom:32px">
-  <div class="eyebrow">Private meetings</div>
-  <h1>Meetings</h1>
-  <p class="lede">Private links for scheduled calls. Every meeting still requires the current access key.</p>
-</div>
-<section style="padding-top:0;padding-bottom:88px">
-  <div class="container">
-    <div class="prod-grid" style="max-width:760px">
-${cards}
-    </div>
-    <p class="meet-note">The <code>/meets/</code> area does not expire. Individual meeting links do.</p>
-  </div>
-</section>`;
-  return meetPage(request, meetShell("Meetings", body));
-}
-
-function meetAccessPage(request, meeting) {
-  const body = `<div class="container hero" style="padding-bottom:88px">
-  <div class="eyebrow">Access granted</div>
-  <h1>Opening <span class="dim">${escapeHtml(meeting.title)}.</span></h1>
-  <p class="lede">Your key is valid. Google Meet will open in a moment.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="${escapeHtml(meeting.meetUrl)}" rel="noopener noreferrer">Open Google Meet now</a>
-    <a class="btn btn-secondary" href="/meets/">All meetings</a>
-  </div>
-  <p class="meet-note">If the meeting does not open automatically, use the button above. Calendar: <a href="${escapeHtml(meeting.calendarUrl)}" rel="noopener noreferrer">add to calendar</a>.</p>
-</div>`;
-  return meetPage(
-    request,
-    meetShell(
-      `Opening ${meeting.title}`,
-      body,
-      `<meta http-equiv="refresh" content="2;url=${escapeHtml(meeting.meetUrl)}">`,
-    ),
-    200,
-  );
-}
-
-function meetExpiredPage(request, meeting) {
-  const body = `<div class="container hero" style="padding-bottom:88px">
-  <div class="eyebrow">Link expired</div>
-  <h1>This meeting link has expired.</h1>
-  <p class="lede">${escapeHtml(meeting.title)} was available until 3 December 2026, 23:59 CET. The meeting area itself is still online.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="/meets/">Back to meetings</a>
-  </div>
-  <p class="meet-note">If you need access again, request a fresh link from your contact at Hartwell Labs.</p>
-</div>`;
-  return meetPage(request, meetShell("Link expired", body), 410);
-}
-
-function meetNotFoundPage(request) {
-  const body = `<div class="container hero" style="padding-bottom:88px">
-  <div class="eyebrow">404</div>
-  <h1>Meeting not found.</h1>
-  <p class="lede">That meeting does not exist or its address has changed.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="/meets/">Back to meetings</a>
-  </div>
-</div>`;
-  return meetPage(request, meetShell("Meeting not found", body), 404);
-}
-
 function b64urlEncode(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -435,120 +317,26 @@ async function hmacKey(secret, usages) {
   );
 }
 
-async function issueMeetSession(keyHash, secret) {
-  const payload = b64urlEncode(
-    new TextEncoder().encode(
-      JSON.stringify({
-        v: keyHash.slice(0, 12),
-        exp: Math.floor(Date.now() / 1000) + MEETS_SESSION_TTL,
-      }),
-    ),
-  );
-  const signature = b64urlEncode(
-    new Uint8Array(
-      await crypto.subtle.sign("HMAC", await hmacKey(secret, ["sign"]), new TextEncoder().encode(payload)),
-    ),
-  );
-  return `${MEETS_COOKIE}=${payload}.${signature}; Path=/meets; HttpOnly; Secure; SameSite=Lax; Max-Age=${MEETS_SESSION_TTL}`;
-}
-
-function meetCookie(request, cookieName = MEETS_COOKIE) {
+/* ------------------------------------------------------------ partner area
+   Private meeting area. Each partner has one 29-character key and sees only the
+   meetings assigned to that partner. The plaintext keys never reach the
+   Worker: MEETS_PARTNERS contains SHA-256 hashes, and the session cookie
+   is signed separately from the v1 cookie. */
+function meetCookie(request) {
   const raw = request.headers.get("cookie") || "";
   for (const part of raw.split(";")) {
     const [name, ...rest] = part.trim().split("=");
-    if (name === cookieName) return rest.join("=");
+    if (name === MEETS_COOKIE) return rest.join("=");
   }
   return null;
 }
 
-async function hasMeetSession(request, keyHash, secret) {
-  const cookie = meetCookie(request);
-  if (!cookie) return false;
-  const dot = cookie.lastIndexOf(".");
-  if (dot <= 0) return false;
-  const payload = cookie.slice(0, dot);
-  const signature = cookie.slice(dot + 1);
-  try {
-    const valid = await crypto.subtle.verify(
-      "HMAC",
-      await hmacKey(secret, ["verify"]),
-      b64urlDecode(signature),
-      new TextEncoder().encode(payload),
-    );
-    if (!valid) return false;
-    const data = JSON.parse(new TextDecoder().decode(b64urlDecode(payload)));
-    return data.v === keyHash.slice(0, 12) && Number(data.exp) > Math.floor(Date.now() / 1000);
-  } catch {
-    return false;
-  }
-}
-
-async function handleMeetAuth(request, env) {
-  if (request.method !== "POST") return meetRedirect(request, "/meets/", 303);
-  let form;
-  try {
-    form = new URLSearchParams(await request.text());
-  } catch {
-    return meetLoginPage(request, "/meets/", "Invalid request.");
-  }
-  const nextRaw = form.get("next") || "/meets/";
-  const next = nextRaw === "/meets/" || MEET_BY_PATH.has(nextRaw) ? nextRaw : "/meets/";
-  const key = (form.get("key") || "").trim();
-  if (key.length !== 29) return meetLoginPage(request, next, "Invalid access key.");
-  const hash = await sha256Hex(key);
-  if (!constantTimeEqual(hash, env.MEETS_KEY_HASH)) return meetLoginPage(request, next, "Invalid access key.");
-  const cookie = await issueMeetSession(env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET);
-  return meetRedirect(request, next, 303, { "set-cookie": cookie });
-}
-
-async function handleMeets(request, env, url) {
-  const path = url.pathname;
-  if (path !== "/meets" && !path.startsWith("/meets/")) return null;
-
-  if (path === MEETS_V2_PATH || path.startsWith(`${MEETS_V2_PATH}/`)) {
-    return handleMeetsV2(request, env, url);
-  }
-
-  if (!env.MEETS_KEY_HASH || !env.MEETS_SESSION_SECRET) {
-    return meetPage(request, meetShell("Meetings unavailable", `<p class="eyebrow">Configuration</p><h1>Meetings are not configured.</h1><p class="lede">The access gate has no key set. Ask Hartwell Labs to finish the setup.</p>`), 503);
-  }
-
-  if (path === "/meets") return meetRedirect(request, "/meets/", 301);
-
-  if (path === "/meets/") {
-    if (request.method !== "GET" && request.method !== "HEAD") return meetRedirect(request, "/meets/", 303);
-    if (!(await hasMeetSession(request, env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET))) {
-      return meetLoginPage(request, "/meets/");
-    }
-    return meetIndexPage(request);
-  }
-
-  if (path === "/meets/auth") return handleMeetAuth(request, env);
-
-  if (path.endsWith("/")) return meetRedirect(request, path.slice(0, -1), 301);
-
-  const meeting = MEET_BY_SLUG.get(path.slice("/meets/".length).toLowerCase());
-  if (!meeting) return meetNotFoundPage(request);
-
-  if (Date.now() > Date.parse(meeting.expiresAt)) return meetExpiredPage(request, meeting);
-
-  if (!(await hasMeetSession(request, env.MEETS_KEY_HASH, env.MEETS_SESSION_SECRET))) {
-    return meetLoginPage(request, `/meets/${meeting.slug}`);
-  }
-
-  return meetAccessPage(request, meeting);
-}
-
-/* -------------------------------------------------------------- meets v2
-   Partner portal. Each partner has one 29-character key and sees only the
-   meetings assigned to that partner. The plaintext keys never reach the
-   Worker: MEETS_V2_PARTNERS contains SHA-256 hashes, and the session cookie
-   is signed separately from the v1 cookie. */
-function meetV2Config(env) {
-  if (!env.MEETS_V2_PARTNERS) return null;
+function meetConfig(env) {
+  const raw = env.MEETS_PARTNERS || env.MEETS_V2_PARTNERS;
+  if (!raw) return null;
   let parsed;
   try {
-    parsed = JSON.parse(env.MEETS_V2_PARTNERS);
+    parsed = JSON.parse(raw);
   } catch {
     return null;
   }
@@ -562,7 +350,7 @@ function meetV2Config(env) {
     const id = String(item.id || "").trim().toLowerCase();
     const name = String(item.name || "").trim();
     const keyHash = String(item.keyHash || "").trim().toLowerCase();
-    if (!MEETS_V2_ID.test(id) || ids.has(id) || !name || name.length > 80) continue;
+    if (!MEETS_ID.test(id) || ids.has(id) || !name || name.length > 80) continue;
     if (!/^[a-f0-9]{64}$/.test(keyHash)) continue;
 
     const slugs = new Set();
@@ -575,9 +363,9 @@ function meetV2Config(env) {
       const expiresAt = String(meeting.expiresAt || "").trim();
       const meetUrl = String(meeting.meetUrl || "").trim();
       const calendarUrl = String(meeting.calendarUrl || "").trim();
-      if (!MEETS_V2_SLUG.test(slug) || slugs.has(slug) || !title || !when) continue;
+      if (!MEETS_SLUG.test(slug) || slugs.has(slug) || !title || !when) continue;
       if (!Number.isFinite(Date.parse(expiresAt))) continue;
-      if (!meetUrl.startsWith("https://meet.google.com/")) continue;
+      if (meetUrl && !meetUrl.startsWith("https://meet.google.com/")) continue;
       if (calendarUrl && !calendarUrl.startsWith("https://calendar.app.google/")) continue;
       slugs.add(slug);
       meetings.push({ slug, title, when, expiresAt, meetUrl, calendarUrl });
@@ -595,13 +383,13 @@ function meetV2Config(env) {
   return partners.length ? partners : null;
 }
 
-async function issueMeetV2Session(partner, secret) {
+async function issueMeetSession(partner, secret) {
   const payload = b64urlEncode(
     new TextEncoder().encode(
       JSON.stringify({
         p: partner.id,
         v: partner.keyHash.slice(0, 12),
-        exp: Math.floor(Date.now() / 1000) + MEETS_V2_SESSION_TTL,
+        exp: Math.floor(Date.now() / 1000) + MEETS_SESSION_TTL,
       }),
     ),
   );
@@ -614,11 +402,11 @@ async function issueMeetV2Session(partner, secret) {
       ),
     ),
   );
-  return `${MEETS_V2_COOKIE}=${payload}.${signature}; Path=${MEETS_V2_PATH}; HttpOnly; Secure; SameSite=Lax; Max-Age=${MEETS_V2_SESSION_TTL}`;
+  return `${MEETS_COOKIE}=${payload}.${signature}; Path=${MEETS_PATH}; HttpOnly; Secure; SameSite=Lax; Max-Age=${MEETS_SESSION_TTL}`;
 }
 
-async function meetV2Partner(request, secret, partners) {
-  const cookie = meetCookie(request, MEETS_V2_COOKIE);
+async function meetPartner(request, secret, partners) {
+  const cookie = meetCookie(request, MEETS_COOKIE);
   if (!cookie) return null;
   const dot = cookie.lastIndexOf(".");
   if (dot <= 0) return null;
@@ -642,16 +430,30 @@ async function meetV2Partner(request, secret, partners) {
   }
 }
 
-function meetV2Next(value) {
+function meetNext(value) {
   const raw = String(value || "");
-  const prefix = `${MEETS_V2_PATH}/`;
+  const prefix = `${MEETS_PATH}/`;
   if (raw === prefix) return raw;
   if (!raw.startsWith(prefix)) return prefix;
   const slug = raw.slice(prefix.length);
-  return MEETS_V2_SLUG.test(slug) ? `${prefix}${slug.toLowerCase()}` : prefix;
+  return MEETS_SLUG.test(slug) ? `${prefix}${slug.toLowerCase()}` : prefix;
 }
 
-function meetV2LoginPage(request, next, error = "") {
+function meetExpiryLabel(meeting) {
+  const when = new Date(meeting.expiresAt);
+  if (Number.isNaN(when.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Europe/Warsaw",
+  }).format(when);
+}
+
+function meetLoginPage(request, next, error = "") {
   const body = `<div class="container hero" style="padding-bottom:32px">
   <div class="eyebrow">Partner area</div>
   <h1>Partner meetings.</h1>
@@ -659,7 +461,7 @@ function meetV2LoginPage(request, next, error = "") {
 </div>
 <section style="padding-top:0;padding-bottom:88px">
   <div class="container">
-    <form class="meet-form" method="post" action="${MEETS_V2_PATH}/auth">
+    <form class="meet-form" method="post" action="${MEETS_PATH}/auth">
       <input type="hidden" name="next" value="${escapeHtml(next)}">
       <label for="key">Partner access key</label>
       <input id="key" name="key" type="password" inputmode="text" autocomplete="off"
@@ -668,25 +470,26 @@ function meetV2LoginPage(request, next, error = "") {
       <button class="btn btn-primary" type="submit">Unlock partner area</button>
       ${error ? `<p class="meet-error" role="alert">${escapeHtml(error)}</p>` : ""}
     </form>
-    <p class="meet-note">One key belongs to one partner. A key cannot open another partner's meeting list.</p>
+    <p class="meet-note">One key belongs to one partner. A key cannot open another partner's meeting list. If your key stopped working, ask your contact at Hartwell Labs for the current one.</p>
   </div>
 </section>`;
   return meetPage(request, meetShell("Partner meetings", body), error ? 403 : 200);
 }
 
-function meetV2IndexPage(request, partner) {
+function meetIndexPage(request, partner) {
   const now = Date.now();
   const cards = partner.meetings
     .map((meeting) => {
       const live = now <= Date.parse(meeting.expiresAt);
+      const status = !live ? "Expired" : meeting.meetUrl ? "Available" : "Link pending";
       const inner = `<div class="row">
   <h4>${escapeHtml(meeting.title)}</h4>
-  <span class="badge ${live ? "ok" : "crit"}">${live ? "Available" : "Expired"}</span>
+  <span class="badge ${live ? "ok" : "crit"}">${status}</span>
 </div>
 <p>${escapeHtml(meeting.when)}</p>
-${live ? `<div class="prod-links"><span class="src">Open meeting →</span></div>` : `<p class="meet-note" style="margin-top:10px">This meeting link expired.</p>`}`;
+${live ? `<div class="prod-links"><span class="src">Open meeting →</span></div>` : `<p class="meet-note" style="margin-top:10px">This meeting link expired${meetExpiryLabel(meeting) ? ` on ${escapeHtml(meetExpiryLabel(meeting))}` : ""}.</p>`}`;
       return live
-        ? `<a class="prod" href="${MEETS_V2_PATH}/${escapeHtml(meeting.slug)}">${inner}</a>`
+        ? `<a class="prod" href="${MEETS_PATH}/${escapeHtml(meeting.slug)}">${inner}</a>`
         : `<div class="prod">${inner}</div>`;
     })
     .join("\n");
@@ -711,14 +514,26 @@ ${cards}
   return meetPage(request, meetShell(partner.name, body));
 }
 
-function meetV2AccessPage(request, partner, meeting) {
+function meetAccessPage(request, partner, meeting) {
+  if (!meeting.meetUrl) {
+    const body = `<div class="container hero" style="padding-bottom:88px">
+  <div class="eyebrow">Access granted</div>
+  <h1>${escapeHtml(meeting.title)}</h1>
+  <p class="lede">Your key is valid for ${escapeHtml(partner.name)}. The Google Meet link for this call has not been sent yet — your contact at Hartwell Labs will email it before the meeting.</p>
+  <div class="hero-actions">
+    <a class="btn btn-secondary" href="${MEETS_PATH}/">Back to meetings</a>
+  </div>
+  <p class="meet-note">${escapeHtml(meeting.when)}. Reload this page once the link arrives; it appears here.</p>
+</div>`;
+    return meetPage(request, meetShell(meeting.title, body));
+  }
   const body = `<div class="container hero" style="padding-bottom:88px">
   <div class="eyebrow">Access granted</div>
   <h1>Opening <span class="dim">${escapeHtml(meeting.title)}.</span></h1>
   <p class="lede">Your key is valid for ${escapeHtml(partner.name)}. Google Meet will open in a moment.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="${escapeHtml(meeting.meetUrl)}" rel="noopener noreferrer">Open Google Meet now</a>
-    <a class="btn btn-secondary" href="${MEETS_V2_PATH}/">All meetings</a>
+    <a class="btn btn-secondary" href="${MEETS_PATH}/">All meetings</a>
   </div>
   <p class="meet-note">If the meeting does not open automatically, use the button above.${meeting.calendarUrl ? ` Calendar: <a href="${escapeHtml(meeting.calendarUrl)}" rel="noopener noreferrer">add to calendar</a>.` : ""}</p>
 </div>`;
@@ -733,32 +548,33 @@ function meetV2AccessPage(request, partner, meeting) {
   );
 }
 
-function meetV2ExpiredPage(request, meeting) {
+function meetExpiredPage(request, meeting) {
+  const label = meetExpiryLabel(meeting);
   const body = `<div class="container hero" style="padding-bottom:88px">
   <div class="eyebrow">Link expired</div>
   <h1>This meeting link has expired.</h1>
-  <p class="lede">${escapeHtml(meeting.title)} is no longer available. The partner area itself is still online.</p>
+  <p class="lede">${escapeHtml(meeting.title)}${label ? ` was available until ${escapeHtml(label)}` : " is no longer available"}. The partner area itself is still online.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="${MEETS_V2_PATH}/">Back to meetings</a>
+    <a class="btn btn-primary" href="${MEETS_PATH}/">Back to meetings</a>
   </div>
   <p class="meet-note">If you need access again, request a fresh link from your contact at Hartwell Labs.</p>
 </div>`;
   return meetPage(request, meetShell("Link expired", body), 410);
 }
 
-function meetV2NotFoundPage(request) {
+function meetNotFoundPage(request) {
   const body = `<div class="container hero" style="padding-bottom:88px">
   <div class="eyebrow">404</div>
   <h1>Meeting not found.</h1>
   <p class="lede">That meeting does not exist or is not assigned to your partner account.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="${MEETS_V2_PATH}/">Back to meetings</a>
+    <a class="btn btn-primary" href="${MEETS_PATH}/">Back to meetings</a>
   </div>
 </div>`;
   return meetPage(request, meetShell("Meeting not found", body), 404);
 }
 
-function meetV2UnavailablePage(request) {
+function meetUnavailablePage(request) {
   const body = `<div class="container hero" style="padding-bottom:88px">
   <div class="eyebrow">Configuration</div>
   <h1>Partner meetings are not configured.</h1>
@@ -767,62 +583,69 @@ function meetV2UnavailablePage(request) {
   return meetPage(request, meetShell("Partner meetings unavailable", body), 503);
 }
 
-async function handleMeetV2Auth(request, env, partners) {
-  if (request.method !== "POST") return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+async function handleMeetAuth(request, env, partners) {
+  if (request.method !== "POST") return meetRedirect(request, `${MEETS_PATH}/`, 303);
   let form;
   try {
     form = new URLSearchParams(await request.text());
   } catch {
-    return meetV2LoginPage(request, `${MEETS_V2_PATH}/`, "Invalid request.");
+    return meetLoginPage(request, `${MEETS_PATH}/`, "Invalid request.");
   }
-  const next = meetV2Next(form.get("next"));
+  const next = meetNext(form.get("next"));
   const key = (form.get("key") || "").trim();
-  if (key.length !== 29) return meetV2LoginPage(request, next, "Invalid access key.");
+  if (key.length !== 29) return meetLoginPage(request, next, "Invalid access key.");
 
   const hash = await sha256Hex(key);
   let partner = null;
   for (const candidate of partners) {
     if (constantTimeEqual(hash, candidate.keyHash)) partner = candidate;
   }
-  if (!partner) return meetV2LoginPage(request, next, "Invalid access key.");
+  if (!partner) return meetLoginPage(request, next, "Invalid access key.");
 
-  const cookie = await issueMeetV2Session(partner, env.MEETS_SESSION_SECRET);
+  const cookie = await issueMeetSession(partner, env.MEETS_SESSION_SECRET);
   return meetRedirect(request, next, 303, { "set-cookie": cookie });
 }
 
-async function handleMeetsV2(request, env, url) {
+async function handleMeets(request, env, url) {
   const path = url.pathname;
-  if (!env.MEETS_SESSION_SECRET) return meetV2UnavailablePage(request);
-  const partners = meetV2Config(env);
-  if (!partners) return meetV2UnavailablePage(request);
+  if (path !== MEETS_PATH && !path.startsWith(`${MEETS_PATH}/`)) return null;
 
-  if (path === MEETS_V2_PATH) return meetRedirect(request, `${MEETS_V2_PATH}/`, 301);
-  if (path === `${MEETS_V2_PATH}/auth`) return handleMeetV2Auth(request, env, partners);
+  // /meets/v2 was the partner area; it is now the only area.
+  if (path === "/meets/v2" || path.startsWith("/meets/v2/")) {
+    return meetRedirect(request, path.replace("/meets/v2", MEETS_PATH), 301);
+  }
 
-  if (path === `${MEETS_V2_PATH}/`) {
+  if (!env.MEETS_SESSION_SECRET) return meetUnavailablePage(request);
+  const partners = meetConfig(env);
+  if (!partners) return meetUnavailablePage(request);
+
+  if (path === MEETS_PATH) return meetRedirect(request, `${MEETS_PATH}/`, 301);
+  if (path === `${MEETS_PATH}/auth`) return handleMeetAuth(request, env, partners);
+
+  if (path === `${MEETS_PATH}/`) {
     if (request.method !== "GET" && request.method !== "HEAD") {
-      return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+      return meetRedirect(request, `${MEETS_PATH}/`, 303);
     }
-    const partner = await meetV2Partner(request, env.MEETS_SESSION_SECRET, partners);
-    if (!partner) return meetV2LoginPage(request, `${MEETS_V2_PATH}/`);
-    return meetV2IndexPage(request, partner);
+    const partner = await meetPartner(request, env.MEETS_SESSION_SECRET, partners);
+    if (!partner) return meetLoginPage(request, `${MEETS_PATH}/`);
+    return meetIndexPage(request, partner);
   }
 
   if (path.endsWith("/")) return meetRedirect(request, path.slice(0, -1), 301);
   if (request.method !== "GET" && request.method !== "HEAD") {
-    return meetRedirect(request, `${MEETS_V2_PATH}/`, 303);
+    return meetRedirect(request, `${MEETS_PATH}/`, 303);
   }
 
-  const slug = path.slice(MEETS_V2_PATH.length + 1).toLowerCase();
-  if (!MEETS_V2_SLUG.test(slug)) return meetV2NotFoundPage(request);
+  const slug = path.slice(MEETS_PATH.length + 1).toLowerCase();
+  if (!MEETS_SLUG.test(slug)) return meetNotFoundPage(request);
 
-  const partner = await meetV2Partner(request, env.MEETS_SESSION_SECRET, partners);
-  if (!partner) return meetV2LoginPage(request, `${MEETS_V2_PATH}/${slug}`);
+  const partner = await meetPartner(request, env.MEETS_SESSION_SECRET, partners);
+  if (!partner) return meetLoginPage(request, `${MEETS_PATH}/${slug}`);
 
   const meeting = partner.meetings.find((item) => item.slug === slug);
-  if (!meeting) return meetV2NotFoundPage(request);
-  if (Date.now() > Date.parse(meeting.expiresAt)) return meetV2ExpiredPage(request, meeting);
-  return meetV2AccessPage(request, partner, meeting);
+  if (!meeting) return meetNotFoundPage(request);
+  if (Date.now() > Date.parse(meeting.expiresAt)) return meetExpiredPage(request, meeting);
+  return meetAccessPage(request, partner, meeting);
 }
 
 // Outbound fetches to raw.githubusercontent are cached by the edge under

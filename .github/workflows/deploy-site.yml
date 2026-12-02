@@ -33,6 +33,22 @@ jobs:
           npx --yes wrangler@4 deploy
           echo "Deployed $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
+      # Partner keys are hashes, not keys, but they are still config that must
+      # not sit in the repository. Without this step a deploy ships the code
+      # that expects MEETS_PARTNERS and the partner area answers 503.
+      - name: Push partner keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 29ee063c29d9e8f27a8863fadcaa9073
+          MEETS_PARTNERS: ${{ secrets.MEETS_PARTNERS }}
+        working-directory: site-worker
+        run: |
+          if [ -z "$MEETS_PARTNERS" ]; then
+            echo "MEETS_PARTNERS is not set; the partner area will answer 503"
+            exit 0
+          fi
+          printf '%s' "$MEETS_PARTNERS" | npx --yes wrangler@4 secret put MEETS_PARTNERS
+
       # A deploy that breaks the site is a deploy that has to be undone. The
       # Worker is the only thing serving hartwell-labs.pl, so a syntax error in
       # it takes the whole site down rather than one page.
