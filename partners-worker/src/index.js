@@ -266,13 +266,16 @@ function redirect(location, status = 303, extra = {}) {
   });
 }
 
-function page_shell(title, body) {
+function page_shell(title, body, opts = {}) {
+  // The program itself has to be findable; dashboards, admin panels and
+  // post-submit pages must not be. Callers opt in with {indexable: true}.
+  const robots = opts.indexable ? 'index,follow' : 'noindex,nofollow';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="${robots}">
 <title>${escape_html(title)} · Talus Partners</title>
 <meta name="description" content="Earn 20% recurring on every Talus subscription. Talus is eBPF ransomware detection and response for Linux, sold per node to teams that run servers.">
 <meta name="theme-color" content="#0a0e14">
@@ -619,6 +622,7 @@ function landing_page(flash = {}, values = {}) {
   <p class="muted" style="max-width:520px;margin:0 auto 26px">Applications are reviewed manually. If approved, you receive a private dashboard link and a tracked referral link.</p>
   <a class="btn" href="/apply">Apply to the program →</a>
 </section>`,
+    { indexable: true }
   );
 }
 
@@ -996,6 +1000,7 @@ function terms_page() {
   apply();
 })();
 </script>`,
+    { indexable: true }
   );
 }
 
@@ -1047,6 +1052,7 @@ ${flash_html}
   </aside>
 </div>
 </section>`,
+    { indexable: true }
   );
 }
 
@@ -1614,6 +1620,13 @@ export default {
 
     if (request.method !== 'GET' && request.method !== 'POST') {
       return json({ success: false, message: 'method not allowed' }, 405);
+    }
+
+    if (pathname === '/robots.txt') {
+      return new Response(
+        'User-agent: *\nAllow: /\nDisallow: /v1/\nDisallow: /apply?received=1\n',
+        { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } }
+      );
     }
 
     if (pathname === '/' || pathname === '') {
