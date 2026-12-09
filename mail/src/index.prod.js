@@ -3916,37 +3916,6 @@ var APP_HTML = `<!doctype html>
 
   /* ---------- panes ---------- */
   main{display:grid;grid-template-columns:220px 380px 1fr;min-height:0}
-  @media(max-width:1080px){main{grid-template-columns:180px 1fr}.detail{display:none}body.reading .list{display:none}body.reading .detail{display:flex}}
-  @media(max-width:760px){
-    #app{grid-template-rows:auto 1fr}
-    header{min-height:54px;padding:8px 10px;flex-wrap:wrap;gap:8px}
-    .brand span{display:none}
-    .search{order:3;flex-basis:100%;max-width:none}
-    .search input{height:34px}
-    .btn{padding:0 10px}
-    #compose{width:34px;padding:0;justify-content:center}
-    #compose .lbl{display:none}
-    main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-    .folders{display:flex;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
-    .folders::-webkit-scrollbar{display:none}
-    .folders .flabel,.folders .fnote{display:none}
-    .fitem{width:auto;flex:0 0 auto;padding:7px 12px;font-size:12.5px;border:1px solid transparent}
-    .fitem.on{border-color:var(--line2)}
-    .fcount{margin-left:6px}
-    .list{border-right:0}
-    .dbar{padding:8px 10px;gap:6px;overflow-x:auto}
-    .dwrap{padding:18px 15px 46px}
-    .dsub{font-size:18px}
-    .dmeta{gap:6px 14px}
-    .modal{padding:0}
-    .sheet{max-width:100%;height:100%;max-height:100dvh;border-radius:0;border:0}
-    .sbody textarea{min-height:38vh}
-    .srow{grid-template-columns:58px 1fr}
-    .sfoot{padding:12px 14px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-    .toast{bottom:calc(14px + env(safe-area-inset-bottom));max-width:92vw;text-align:center}
-    .deliv .db{grid-template-columns:1fr 1fr}
-  }
-
   .folders{background:var(--panel);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
   .fitem{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:7px;color:var(--txt2);font-weight:600;font-size:13.5px;width:100%;text-align:left;transition:.12s}
   .fitem:hover{background:#151d27;color:var(--txt)}
@@ -4066,6 +4035,64 @@ var APP_HTML = `<!doctype html>
   ::-webkit-scrollbar-track{background:transparent}
   ::-webkit-scrollbar-thumb{background:#232e3c;border-radius:6px;border:2px solid var(--bg)}
   ::-webkit-scrollbar-thumb:hover{background:#31404f}
+  @media(max-width:1080px){main{grid-template-columns:180px 1fr}.detail{display:none}body.reading .list{display:none}body.reading .detail{display:flex}
+    /* na wąskim ekranie lista i treść to jeden widok — bez tego nie ma powrotu */
+    #back{display:inline-flex!important}}
+  @media(max-width:760px){
+    #app{grid-template-rows:auto 1fr}
+    /* bez min-width:0 flex/grid rozpychają się do min-content i ucinają prawą stronę */
+    #app,header,main,.list,.listbody,.detail,.dbody,.dwrap{min-width:0;max-width:100%}
+    header>*,.search,.search input{min-width:0}
+    .search{flex:1 1 100%}
+    .rfrom,.rsub,.rsnip{min-width:0}
+    /* iOS zoomy przy focusie, jeśli input ma mniej niż 16px */
+    input,textarea,select{font-size:16px}
+    .search input{font-size:16px}
+    .rtags{flex-wrap:wrap}
+    .dbody{-webkit-overflow-scrolling:touch}
+    /* akcje zawijają się zamiast chować za prawą krawędzią — na telefonie nikt nie zgadnie, że można przewinąć */
+    .dbar{flex-wrap:wrap;overflow:visible;scrollbar-width:none}
+    .dbar::-webkit-scrollbar{display:none}
+    .dbar .btn{font-size:12px;padding:0 9px}
+    .listhead{position:sticky;top:0;background:var(--panel2);z-index:5}
+    .row{padding:13px 12px}
+    .frame{max-width:100%}
+    /* załącznik: na telefonie nazwa dostaje całą szerokość, rozmiar się nie łamie */
+    .att{display:flex;width:100%;margin:0 0 8px}
+    .att .nm{max-width:none;min-width:0;flex:1 1 auto}
+    .att .sz{flex:0 0 auto;white-space:nowrap}
+    header{min-height:54px;padding:8px 10px;flex-wrap:wrap;gap:8px;padding-top:calc(8px + env(safe-area-inset-top))}
+    .brand span{display:none}
+    .search{order:3;flex-basis:100%;max-width:none}
+    .search input{height:34px}
+    .btn{padding:0 10px}
+    #compose{width:34px;padding:0;justify-content:center}
+    #compose .lbl{display:none}
+    main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .folders{display:flex;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+    .folders::-webkit-scrollbar{display:none}
+    .folders .flabel,.folders .fnote{display:none}
+    .fitem{width:auto;flex:0 0 auto;padding:7px 12px;font-size:12.5px;border:1px solid transparent}
+    .fitem.on{border-color:var(--line2)}
+    .fcount{margin-left:6px}
+    .list{border-right:0}
+    .dbar{padding:8px 10px;gap:6px;overflow-x:auto}
+    .dwrap{padding:18px 15px 46px}
+    .dsub{font-size:18px}
+    .dmeta{gap:6px 14px}
+    .modal{padding:0}
+    .sheet{max-width:100%;height:100%;max-height:100dvh;border-radius:0;border:0}
+    .sbody textarea{min-height:38vh}
+    .srow{grid-template-columns:58px 1fr}
+    .sfoot{padding:12px 14px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(14px + env(safe-area-inset-bottom));max-width:92vw;text-align:center}
+    .deliv .db{grid-template-columns:1fr 1fr}
+    /* czytanie na telefonie: cały ekran dla treści, powrót strzałką w pasku */
+    body.reading header,body.reading .folders{display:none}
+    body.reading #app{grid-template-rows:1fr}
+    body.reading .dbar{position:sticky;top:0}
+  }
+
 </style>
 </head>
 <body>
@@ -4216,7 +4243,7 @@ var APP_HTML = `<!doctype html>
 <script>
 (function(){
   "use strict";
-  var state = { folder:'inbox', cat:'', q:'', items:[], current:null, showImgs:false, files:[], counts:{inbox:0,sent:0,dmarc:0,all:0}, loading:false };
+  var state = { folder:'inbox', cat:'', q:'', items:[], current:null, showImgs:false, files:[], counts:{inbox:0,sent:0,dmarc:0,all:0}, loading:false, hasMore:false, matched:0, pending:null };
   var CATS = { priority:'Priorytet', sales:'Sprzeda\u017C', hosting:'Hosting', normal:'Normalne', spam:'Spam' };
 
   function $(s){ return document.querySelector(s); }
@@ -4320,20 +4347,32 @@ var APP_HTML = `<!doctype html>
     }
   }
 
-  function load(folder){
-    if(state.loading) return;
+  function load(folder, append){
+    folder = folder || state.folder;
+    // Zapytanie wpisane w trakcie wczytywania nie może zginąć — kolejkujemy ostatnie.
+    if(state.loading){ state.pending={ folder:folder, append:!!append }; return; }
     state.loading=true;
-    skeleton();
-    var url='/api/messages?folder='+encodeURIComponent(folder||state.folder)+(state.q?'&q='+encodeURIComponent(state.q):'')+(state.cat?'&cat='+encodeURIComponent(state.cat):'');
+    if(!append) skeleton();
+    var offset = append ? (state.items.length||0) : 0;
+    var url='/api/messages?folder='+encodeURIComponent(folder)+(state.q?'&q='+encodeURIComponent(state.q):'')+(state.cat?'&cat='+encodeURIComponent(state.cat):'')+'&limit=50&offset='+offset;
     api(url).then(function(d){
-      state.items = d.items||[];
-      state.counts[folder||state.folder] = d.total!=null?d.total:state.items.length;
-      if(!state.cat){ var cEl=$('#c-'+(folder||state.folder)); if(cEl) cEl.textContent = d.unread!=null && d.unread>0 ? d.unread : (d.total||state.items.length); }
-      $('#listmeta').textContent = state.items.length + (state.q?' / szukanie':'') + (state.cat?' / '+CATS[state.cat]:'');
+      var items = d.items||[];
+      state.items = append ? state.items.concat(items) : items;
+      state.folder = folder;
+      state.hasMore = !!d.hasMore;
+      state.matched = d.matched!=null ? d.matched : state.items.length;
+      state.counts[folder] = d.total!=null?d.total:state.items.length;
+      if(!state.cat){ var cEl=$('#c-'+folder); if(cEl) cEl.textContent = d.unread!=null && d.unread>0 ? d.unread : (d.total||state.items.length); }
+      var meta = state.items.length + (state.matched>state.items.length ? ' / '+state.matched : '') + (state.q?' / szukanie':'') + (state.cat?' / '+CATS[state.cat]:'');
+      $('#listmeta').textContent = meta;
       renderRows();
     }).catch(function(e){
       if(e.message!=='unauthorized') $('#rows').innerHTML='<div class="empty">Nie uda\u0142o si\u0119 wczyta\u0107: '+esc(e.message)+'</div>';
-    }).then(function(){ state.loading=false; });
+    }).then(function(){
+      state.loading=false;
+      var p=state.pending; state.pending=null;
+      if(p) load(p.folder, p.append);
+    });
   }
 
   var STATUS = {
@@ -4421,6 +4460,12 @@ var APP_HTML = `<!doctype html>
       row.onclick = function(){ openMessage(m); };
       r.appendChild(row);
     });
+    if(state.hasMore){
+      var more=el('button','btn','Wczytaj wi\u0119cej');
+      more.style.cssText='display:flex;margin:16px auto;padding:0 18px';
+      more.onclick=function(){ more.disabled=true; more.textContent='Wczytywanie\u2026'; load(state.folder,true); };
+      r.appendChild(more);
+    }
   }
 
   /* ---------------- detail ---------------- */
@@ -4554,7 +4599,7 @@ var APP_HTML = `<!doctype html>
   $('#q').oninput=function(){
     state.q=this.value.trim();
     clearTimeout(qT);
-    qT=setTimeout(function(){ state.loading=false; load(state.folder); }, 260);
+    qT=setTimeout(function(){ load(state.folder); }, 260);
   };
 
   /* ---------------- composer ---------------- */
@@ -5424,6 +5469,15 @@ async function auth(request, env) {
   const row = await env.KV.get(`session:${token}`);
   return row ? "session" : null;
 }
+function safeAttachments(raw) {
+  try {
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
 function rowToSummary(r) {
   const fromName = r.from_name || "";
   return {
@@ -5440,7 +5494,7 @@ function rowToSummary(r) {
     date: r.date,
     html: Boolean(r.has_html),
     attachmentCount: r.attachment_count || 0,
-    attachmentNames: JSON.parse(r.attachments || "[]").slice(0, 3).map((a) => a.filename),
+    attachmentNames: safeAttachments(r.attachments).slice(0, 3).map((a) => a && a.filename).filter(Boolean),
     read: Boolean(r.is_read),
     size: r.size || 0,
     via: r.via || "",
@@ -5450,7 +5504,7 @@ function rowToSummary(r) {
     sortLocked: Boolean(r.sort_locked)
   };
 }
-async function listFolder(env, folder, query, category, limit = 150) {
+async function listFolder(env, folder, query, category, limit = 150, offset = 0) {
   const all = folder === "all";
   const scope = all
     ? "folder IN ('inbox','sent','dmarc')"
@@ -5463,9 +5517,11 @@ async function listFolder(env, folder, query, category, limit = 150) {
   const where = [scope];
   const binds = [...prefix];
   const cat = folder === "inbox" ? String(category || "").trim().toLowerCase() : "";
+  let scopeCount = 1;
   if (cat && Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, cat)) {
     where.push("category = ?");
     binds.push(cat);
+    scopeCount = 2;
   }
   let rows;
   if (query) {
@@ -5476,24 +5532,46 @@ async function listFolder(env, folder, query, category, limit = 150) {
   const order = folder === "inbox"
     ? `CASE category WHEN 'priority' THEN 0 WHEN 'sales' THEN 1 WHEN 'normal' THEN 2 WHEN 'hosting' THEN 3 WHEN 'spam' THEN 4 ELSE 5 END, date DESC`
     : "date DESC";
+  const lim = Math.min(Math.max(Number.parseInt(limit, 10) || 150, 1), 200);
+  const off = Math.max(Number.parseInt(offset, 10) || 0, 0);
   rows = await env.DB.prepare(
     `SELECT *, (body_html IS NOT NULL) AS has_html FROM messages
-     WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ${limit}`
+     WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ${lim} OFFSET ${off}`
   ).bind(...binds).all();
   const tracked = all ? new Map() : await deliveryMap(env, folder);
   const items = (rows.results || []).map((r) => ({
     ...rowToSummary(r),
     delivery: tracked.get(r.id) || null
   }));
-  const countWhere = where.slice(0, cat ? 2 : 1).join(" AND ");
-  const countBinds = binds.slice(0, cat ? 2 : 1);
+  // Liczniki biorą wyłącznie warunki zakresu (folder + kategoria).
+  // Wcześniej cięły tablicę bindów po indeksie, co przy pustym prefiksie
+  // (inbox / dmarc / all) wrzucało bindy wyszukiwania do COUNT bez placeholderów.
+  const countWhere = where.slice(0, scopeCount).join(" AND ");
+  const countBinds = binds.slice(0, prefix.length + (scopeCount - 1));
   const unread = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM messages WHERE ${countWhere} AND is_read = 0`
   ).bind(...countBinds).first();
   const total = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM messages WHERE ${countWhere}`
   ).bind(...countBinds).first();
-  return { items, total: total && total.n || items.length, unread: unread && unread.n || 0, category: cat || "all" };
+  const scopeTotal = (total && total.n) || 0;
+  let matched = scopeTotal;
+  if (query) {
+    const found = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM messages WHERE ${where.join(" AND ")}`
+    ).bind(...binds).first();
+    matched = (found && found.n) || 0;
+  }
+  return {
+    items,
+    total: scopeTotal || items.length,
+    matched,
+    unread: (unread && unread.n) || 0,
+    category: cat || "all",
+    limit: lim,
+    offset: off,
+    hasMore: off + items.length < matched
+  };
 }
 
 async function saveMessage(env, folder, msg) {
@@ -5776,7 +5854,9 @@ async function handle(request, env) {
     const folder = ["sent", "dmarc", "all"].includes(requested) ? requested : "inbox";
     const q = (url.searchParams.get("q") || "").trim();
     const cat = (url.searchParams.get("cat") || url.searchParams.get("category") || "").trim().toLowerCase();
-    return json({ ok: true, ...await listFolder(env, folder, q, cat) });
+    const limit = url.searchParams.get("limit") || "";
+    const offset = url.searchParams.get("offset") || "";
+    return json({ ok: true, ...await listFolder(env, folder, q, cat, limit, offset) });
   }
   let sm = path.match(/^\/api\/messages\/(inbox|sent|dmarc)\/([\w-]+)\/category$/);
   if (sm && request.method === "POST") {
