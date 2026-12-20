@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
 <title>CyberForge — 4 Rust security tools (recon, web, hash, packets) | Hartwell Labs</title>
-<meta name="description" content="Four Rust security tools (v2.0) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta name="description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <link rel="canonical" href="https://hartwell-labs.pl/CyberForge/" />
 <meta property="og:site_name" content="Hartwell Labs" />
 <meta property="og:title" content="CyberForge — 4 Rust security tools (recon, web, hash, packets)" />
-<meta property="og:description" content="Four Rust security tools (v2.0) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta property="og:description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hartwell-labs.pl/CyberForge/" />
 <meta property="og:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CyberForge — 4 Rust security tools (recon, web, hash, packets) — Hartwell Labs" />
-<meta name="twitter:description" content="Four Rust security tools (v2.0) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta name="twitter:description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <meta name="twitter:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CyberForge","operatingSystem":"Linux, macOS","applicationCategory":"SecurityApplication","featureList":"Four Rust security tools \u2014 port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs.","author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@
 
 <div class="container hero" style="padding-bottom:56px;">
   <div class="eyebrow">Offensive security &middot; Rust</div>
-  <h1>Four security tools. <span class="dim">One async core.</span></h1>
+  <h1>Four security tools. <span class="dim">One Rust workspace.</span></h1>
   <p class="lede">CyberForge is four Rust security tools — port scanner, web scanner, hash cracker and packet analyzer — on a std thread worker pool, dogfooded in our own pentest labs.</p>
   <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Hartwell-Labs/CyberForge">Source on GitHub ↗</a>
     <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/CyberForge/releases">Releases</a>
@@ -59,7 +59,13 @@
       <div class="prod"><div class="row"><h4>Concurrent by design</h4></div>
         <p>std thread worker pool with atomic work-stealing — no async runtime.</p></div>
       <div class="prod"><div class="row"><h4>The tools we use</h4></div>
-        <p>Not a demo — the same tooling runs in Hartwell Labs engagements.</p></div></div>
+        <p>Not a demo — the same tooling runs in Hartwell Labs engagements.</p></div>
+      <div class="prod"><div class="row"><h4>JSON reports</h4></div>
+        <p>netrecon, shadowscan and packeteye emit structured JSON for CI and pipelines.</p></div>
+      <div class="prod"><div class="row"><h4>IPv4 &amp; IPv6</h4></div>
+        <p>IPv6 CIDR scanning in netrecon; IPv6 packet parsing and BPF filters in packeteye.</p></div>
+      <div class="prod"><div class="row"><h4>SHA-2 family &amp; masks</h4></div>
+        <p>hashsleuth cracks MD5, SHA-1, SHA-224/256/384/512; dictionary, brute and mask modes.</p></div></div>
   </div>
 </section>
 
