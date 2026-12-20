@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
 <title>CyberForge — 4 Rust security tools (recon, web, hash, packets) | Hartwell Labs</title>
-<meta name="description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta name="description" content="Four Rust security tools (v2.2) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <link rel="canonical" href="https://hartwell-labs.pl/CyberForge/" />
 <meta property="og:site_name" content="Hartwell Labs" />
 <meta property="og:title" content="CyberForge — 4 Rust security tools (recon, web, hash, packets)" />
-<meta property="og:description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta property="og:description" content="Four Rust security tools (v2.2) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hartwell-labs.pl/CyberForge/" />
 <meta property="og:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="CyberForge — 4 Rust security tools (recon, web, hash, packets) — Hartwell Labs" />
-<meta name="twitter:description" content="Four Rust security tools (v2.1) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
+<meta name="twitter:description" content="Four Rust security tools (v2.2) — port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs." />
 <meta name="twitter:image" content="https://hartwell-labs.pl/assets/og-cover.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CyberForge","operatingSystem":"Linux, macOS","applicationCategory":"SecurityApplication","featureList":"Four Rust security tools \u2014 port scanner, web scanner, hash cracker, packet analyzer. std thread worker pool, Rust edition 2024, used in our own pentest labs.","author":{"@type":"Organization","name":"Hartwell Labs","url":"https://hartwell-labs.pl/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,8 +34,8 @@
 
 <div class="container hero" style="padding-bottom:56px;">
   <div class="eyebrow">Offensive security &middot; Rust</div>
-  <h1>Four security tools. <span class="dim">One Rust workspace.</span></h1>
-  <p class="lede">CyberForge is four Rust security tools — port scanner, web scanner, hash cracker and packet analyzer — on a std thread worker pool, dogfooded in our own pentest labs.</p>
+  <h1>Four security tools. <span class="dim">One TUI. One API.</span></h1>
+  <p class="lede">CyberForge is four Rust security tools — port scanner, web scanner, hash cracker and packet analyzer — with a polished ratatui console and public library APIs, on a std thread worker pool.</p>
   <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/Hartwell-Labs/CyberForge">Source on GitHub ↗</a>
     <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/CyberForge/releases">Releases</a>
     <a class="btn btn-secondary" href="/products">Full catalog</a></div>
@@ -65,7 +65,13 @@
       <div class="prod"><div class="row"><h4>IPv4 &amp; IPv6</h4></div>
         <p>IPv6 CIDR scanning in netrecon; IPv6 packet parsing and BPF filters in packeteye.</p></div>
       <div class="prod"><div class="row"><h4>SHA-2 family &amp; masks</h4></div>
-        <p>hashsleuth cracks MD5, SHA-1, SHA-224/256/384/512; dictionary, brute and mask modes.</p></div></div>
+        <p>hashsleuth cracks MD5, SHA-1, SHA-224/256/384/512; dictionary, brute and mask modes.</p></div>
+      <div class="prod"><div class="row"><h4>TUI with class</h4></div>
+        <p><code>cyberforge</code> — ratatui console: dark theme, tabs, background jobs, spinner, F1 help.</p></div>
+      <div class="prod"><div class="row"><h4>Rust API</h4></div>
+        <p>Every tool is a library: <code>netrecon::scan</code>, <code>shadowscan::scan</code>, hashsleuth crackers, packeteye analyzers.</p></div>
+      <div class="prod"><div class="row"><h4>Workspace + facade</h4></div>
+        <p><code>cyberforge</code> crate re-exports all four crates and adds the terminal UI binary.</p></div></div>
   </div>
 </section>
 
