@@ -83,6 +83,15 @@
 <section id="install">
 <div class="container">
 <div class="section-head"><div class="kicker">Instalacja</div><h2>Zacznij w kilka sekund.</h2></div>
+<div style="border:1px solid #f59e0b;background:rgba(245,158,11,.10);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;line-height:1.65;">
+<strong style="color:#fbbf24;">⚠ Uwaga — aktualizacja z 0.8.5?</strong>
+<p style="margin:8px 0;">Nie uruchamiaj <code>talus-monitor update --install</code>. Updater w 0.8.5 jest zepsuty: woła <code>cosign verify-blob --signature</code> bez certyfikatu/bundle, więc kończy się błędem mimo poprawnie podpisanego release'u. Podmień binarkę raz ręcznie:</p>
+<pre style="margin-top:10px;white-space:pre-wrap;overflow-x:auto;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.7;"><code>BIN="$(command -v talus-monitor || echo /usr/local/bin/talus-monitor)"
+curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.0/talus-tui
+chmod +x /tmp/talus-monitor
+sudo install -m755 /tmp/talus-monitor "$BIN"</code></pre>
+<p style="margin:10px 0 0;">Po tej jednorazowej podmianie <code>talus-monitor update --install</code> działa normalnie: 0.9.0 weryfikuje bundle Sigstore (<code>*.sigstore.json</code>) i proponuje instalację <code>cosign</code> do <code>~/.local/bin</code>, gdy go brakuje. Komenda <code>talus</code> to osobna binarka Enterprise — zaktualizuj ją z release'u <code>Hartwell-Labs/talus-enterprise</code> v0.9.0.</p>
+</div>
 <div class="cmd"><code>pip install talus-process-monitor</code><button class="cp" data-code="pip install talus-process-monitor">KOPIUJ</button></div>
 <div class="cmd"><code>docker pull ghcr.io/hartwell-labs/talus-process-monitor:latest</code><button class="cp" data-code="docker pull ghcr.io/hartwell-labs/talus-process-monitor:latest">KOPIUJ</button></div>
 </div>
