@@ -7,7 +7,7 @@ page_type: product
 description: "Talus Process Monitor to polski, lekki EDR dla Linuksa oparty na eBPF: behawioralne wykrywanie ransomware z automatyczną odpowiedzią (SIGKILL), samosandboxing seccomp i Landlock, ~280 tys. zdarzeń/s, jeden statyczny plik binarny ~2 MB bez modułów jądra, bez chmury. Od 100 USD / 400 PLN za maszynę rocznie."
 source_html: https://hartwell-labs.pl/pl/talus-process-monitor/
 markdown_twin: https://hartwell-labs.pl/pl/talus-process-monitor.md
-last_generated: 2026-12-01
+last_generated: 2026-12-22
 generator: tools/build-ai-pages.py
 ---
 
@@ -64,6 +64,16 @@ Skoordynowane ujawnianie podatności z publicznymi notkami hardeningowymi.
 
 *Instalacja*
 
+⚠ Uwaga — aktualizacja z 0.8.5?
+
+Nie uruchamiaj talus-monitor update --install. Updater w 0.8.5 jest zepsuty: woła cosign verify-blob --signature bez certyfikatu/bundle, więc kończy się błędem mimo poprawnie podpisanego release'u. Podmień binarkę raz ręcznie:
+
+```
+BIN="$(command -v talus-monitor || echo /usr/local/bin/talus-monitor)" curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.1/talus-tui chmod +x /tmp/talus-monitor sudo install -m755 /tmp/talus-monitor "$BIN"
+```
+
+Po tej jednorazowej podmianie talus-monitor update --install działa normalnie: 0.9.1 weryfikuje bundle Sigstore (*.sigstore.json) i proponuje instalację cosign do ~/.local/bin, gdy go brakuje. Komenda talus to osobna binarka Enterprise — zaktualizuj ją z release'u Hartwell-Labs/talus-enterprise v0.9.2.
+
 ```console
 pip install talus-process-monitor
 ```
@@ -118,7 +128,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/pl/`, `Produkty` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Katalog` → `https://hartwell-labs.pl/catalog`, `Dokumentacja` → `https://hartwell-labs.pl/docs`, `Bezpieczeństwo` → `https://hartwell-labs.pl/security`, `Firma` → `https://hartwell-labs.pl/company`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
+   - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/pl/`, `Produkty` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Katalog` → `https://hartwell-labs.pl/catalog`, `Dokumentacja` → `https://hartwell-labs.pl/docs`, `Bezpieczeństwo` → `https://hartwell-labs.pl/security`, `Firma` → `https://hartwell-labs.pl/company`, `Partnerzy` → `https://partners.hartwell-labs.pl`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Security infrastructure · Rust + eBPF · MIT_
    - H1: _Talus — lekki EDR i anty-ransomware dla Linuksa._ (krój 44–68px, `letter-spacing: -.02em`)
@@ -134,7 +144,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - Zawartość: 2 bloków `.cmd` (ciemny kod `#0f172a`, przycisk **COPY** kopiujący do schowka)
 5. **Sekcja `#cta`** — *(bez nagłówka)*
    - Zawartość: 1 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
-6. **Footer** — tło `--bg-subtle`, kolumny: Produkty, Zasoby, Firma (12 linków), na dobie fine-print z licencją i krajem.
+6. **Footer** — tło `--bg-subtle`, kolumny: Produkty, Zasoby, Firma (13 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 

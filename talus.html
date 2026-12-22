@@ -79,7 +79,7 @@
     <div class="stat"><div class="n">~280k</div><div class="l">events per second, single core</div></div>
     <div class="stat"><div class="n">7.6%</div><div class="l">sustained CPU under synthetic load</div></div>
     <div class="stat"><div class="n">&lt;1s</div><div class="l">verdict to SIGKILL, same second</div></div>
-    <div class="stat"><div class="n">188</div><div class="l">tests in the CI suite, every push</div></div>
+    <div class="stat"><div class="n">213</div><div class="l">tests in the CI suite, every push</div></div>
   </div>
 </div>
 
@@ -128,30 +128,30 @@
     <div class="section-head">
       <div class="kicker">Download</div>
       <h2>Current build, both lines.</h2>
-      <p>v0.9.0, published 21 December 2026. The community build is public and MIT;
+      <p>v0.9.1 (MIT) / v0.9.2 (Enterprise), published 22 December 2026. The community build is public and MIT;
       the licensed build is signed and checked against a live license on every request.</p>
     </div>
     <div style="border:1px solid #f59e0b;background:rgba(245,158,11,.10);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;line-height:1.65;">
       <strong style="color:#fbbf24;">⚠ Warning — updating from 0.8.5?</strong>
       <p style="margin:8px 0;">Do <strong>not</strong> run <code>talus-monitor update --install</code>. The 0.8.5 updater is broken: it calls <code>cosign verify-blob --signature</code> without a certificate/bundle, so it fails even though the release is signed. Replace the binary once manually:</p>
       <pre style="margin-top:10px;white-space:pre-wrap;overflow-x:auto;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.7;"><code>BIN="$(command -v talus-monitor || echo /usr/local/bin/talus-monitor)"
-curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.0/talus-tui
+curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.1/talus-tui
 chmod +x /tmp/talus-monitor
 sudo install -m755 /tmp/talus-monitor "$BIN"</code></pre>
-      <p style="margin:10px 0 0;">After this one-time replace, <code>talus-monitor update --install</code> works normally: 0.9.0 verifies the Sigstore bundle (<code>*.sigstore.json</code>) and offers to install <code>cosign</code> into <code>~/.local/bin</code> if it is missing. The <code>talus</code> command is the separate Enterprise binary — update it from the <code>Hartwell-Labs/talus-enterprise</code> v0.9.0 release.</p>
+      <p style="margin:10px 0 0;">After this one-time replace, <code>talus-monitor update --install</code> works normally: 0.9.1 verifies the Sigstore bundle (<code>*.sigstore.json</code>) and offers to install <code>cosign</code> into <code>~/.local/bin</code> if it is missing. The <code>talus</code> command is the separate Enterprise binary — update it from the <code>Hartwell-Labs/talus-enterprise</code> v0.9.2 release.</p>
     </div>
     <div class="two-col">
       <div class="prod">
-        <div class="row"><h4>Community edition</h4><span class="lang">v0.9.0 &middot; MIT</span></div>
+        <div class="row"><h4>Community edition</h4><span class="lang">v0.9.1 &middot; MIT</span></div>
         <p>Static binary and installer, no account and no key. Older releases stay on the mirror.</p>
         <ul class="dl-list">
-          <li><a href="https://download.hartwell-labs.pl/mit/0.9.0/talus-monitor">talus-monitor</a><span class="sz">8.8 MB</span></li>
-          <li><a href="https://download.hartwell-labs.pl/mit/0.9.0/talus-installer">talus-installer</a><span class="sz">3.8 MB</span></li>
+          <li><a href="https://download.hartwell-labs.pl/mit/0.9.1/talus-monitor">talus-monitor</a><span class="sz">7.0 MB</span></li>
+          <li><a href="https://download.hartwell-labs.pl/mit/0.9.1/talus-installer">talus-installer</a><span class="sz">3.8 MB</span></li>
         </ul>
         <a class="btn btn-secondary" style="margin-top:18px;" href="https://download.hartwell-labs.pl/">All releases &rarr;</a>
       </div>
       <div class="prod">
-        <div class="row"><h4>Enterprise edition</h4><span class="lang">v0.9.0 &middot; licensed</span></div>
+        <div class="row"><h4>Enterprise edition</h4><span class="lang">v0.9.2 &middot; licensed</span></div>
         <p>Signed binary plus signature, certificate, checksums and SBOM. Paste a key
         on the download page; the header travels only to the download host.</p>
         <ul class="dl-list">

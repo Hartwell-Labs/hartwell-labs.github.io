@@ -60,7 +60,7 @@
   <p class="lede" style="margin-top:-8px; font-size:15px; color:var(--txt-2);">Just looking for a lightweight EDR for Linux? <a href="/talus-process-monitor/lightweight-edr.html" style="color:var(--accent)">Read the one-page explainer with specs, pricing and an honest comparison</a>.</p>
   <div class="hero-actions">
     <button type="button" class="btn btn-primary buy-btn" data-tier="single" data-fallback="https://buy.stripe.com/28EaEY5Wa3PG1y92np2Fa0b">Buy &mdash; <span class="buy-amount">1 machine</span></button>
-    <a class="btn btn-secondary trial-link" href="mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201">Try 14 days free</a>
+    <a class="btn btn-secondary trial-link" href="mailto:contact@hartwell-labs.pl?subject=Talus%2030-day%20trial&body=Please%20send%20me%20a%2030-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201">Try 30 days free</a>
     <a class="btn btn-secondary" href="/docs#talus">Deployment guide</a>
     <a class="btn btn-secondary" href="https://github.com/Hartwell-Labs/talus-process-monitor">Source ↗</a>
   </div>
@@ -72,7 +72,7 @@
     <div class="stat"><div class="n">~280k</div><div class="l">events per second, single core</div></div>
     <div class="stat"><div class="n">7.6%</div><div class="l">sustained CPU under synthetic load</div></div>
     <div class="stat"><div class="n">&lt;1s</div><div class="l">verdict to SIGKILL, same second</div></div>
-    <div class="stat"><div class="n">188</div><div class="l">tests in the CI suite, every push</div></div>
+    <div class="stat"><div class="n">213</div><div class="l">tests in the CI suite, every push</div></div>
   </div>
 </div>
 
@@ -110,10 +110,10 @@
       <strong style="color:#fbbf24;">⚠ Warning — updating from 0.8.5?</strong>
       <p style="margin:8px 0;">Do <strong>not</strong> run <code>talus-monitor update --install</code>. The 0.8.5 updater is broken: it calls <code>cosign verify-blob --signature</code> without a certificate/bundle, so it fails even though the release is signed. Replace the binary once manually:</p>
       <pre style="margin-top:10px;white-space:pre-wrap;overflow-x:auto;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.7;"><code>BIN="$(command -v talus-monitor || echo /usr/local/bin/talus-monitor)"
-curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.0/talus-tui
+curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.1/talus-tui
 chmod +x /tmp/talus-monitor
 sudo install -m755 /tmp/talus-monitor "$BIN"</code></pre>
-      <p style="margin:10px 0 0;">After this one-time replace, <code>talus-monitor update --install</code> works normally: 0.9.0 verifies the Sigstore bundle (<code>*.sigstore.json</code>) and offers to install <code>cosign</code> into <code>~/.local/bin</code> if it is missing. The <code>talus</code> command is the separate Enterprise binary — update it from the <code>Hartwell-Labs/talus-enterprise</code> v0.9.0 release.</p>
+      <p style="margin:10px 0 0;">After this one-time replace, <code>talus-monitor update --install</code> works normally: 0.9.1 verifies the Sigstore bundle (<code>*.sigstore.json</code>) and offers to install <code>cosign</code> into <code>~/.local/bin</code> if it is missing. The <code>talus</code> command is the separate Enterprise binary — update it from the <code>Hartwell-Labs/talus-enterprise</code> v0.9.2 release.</p>
     </div>
     <div class="cmd"><code>pip install talus-process-monitor</code><button class="cp" data-code="pip install talus-process-monitor">COPY</button></div>
     <div class="cmd"><code>talus-monitor install</code><button class="cp" data-code="talus-monitor install">COPY</button></div>
@@ -207,7 +207,7 @@ sudo install -m755 /tmp/talus-monitor "$BIN"</code></pre>
       <details><summary>How is Talus different from Falco or Tetragon?</summary><p>Talus is built for standalone Linux servers, not Kubernetes. No sidecars, no cluster, no Helm charts — deploy one binary and monitor.</p></details>
       <details><summary>What are the system requirements?</summary><p>Linux kernel 5.8+ with BTF enabled. Ubuntu 20.04+, Debian 11+, RHEL 8+, Arch. Root for eBPF attachment. Minimal RAM/CPU overhead.</p></details>
       <details><summary>How does licensing work?</summary><p>Single: one server, $100 / 400 PLN per year. Fleet: per-node, minimum 10 nodes ($60 / 234 PLN per node/year). Annual subscription, instant activation, cancel anytime.</p></details>
-      <details><summary>Can I try before buying?</summary><p>Yes — a 30-day Enterprise trial starts automatically on first run, no credit card. Need longer? <a href="mailto:metaforicmail@proton.me?subject=Talus%20extended%20trial" style="color:var(--accent)">Ask for 14 more days</a>.</p></details>
+      <details><summary>Can I try before buying?</summary><p>Yes — a 30-day Enterprise trial starts automatically on first run, no credit card. Need longer? <a href="mailto:contact@hartwell-labs.pl?subject=Talus%20extended%20trial" style="color:var(--accent)">Ask for 14 more days</a>.</p></details>
       <details><summary>Is my data sent to the cloud?</summary><p>No. Talus runs entirely on your servers. The optional fleet dashboard aggregates from your own nodes — no third-party servers.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>Stripe checkout — card payments globally, priced in USD or PLN.</p></details>
     </div>
@@ -355,7 +355,7 @@ sudo install -m755 /tmp/talus-monitor "$BIN"</code></pre>
       <p style="color:var(--txt-2)">Monthly. No spam. Unsubscribe anytime.</p>
     </div>
     <form class="newsletter-form" style="display:flex;gap:10px;flex-wrap:wrap;max-width:540px"
-          action="mailto:metaforicmail@proton.me?subject=Newsletter%20subscribe" method="post" enctype="text/plain">
+          action="mailto:contact@hartwell-labs.pl?subject=Newsletter%20subscribe" method="post" enctype="text/plain">
       <input type="email" name="email" placeholder="you@example.com" required
              style="flex:1 1 280px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:15px">
       <button type="submit" class="btn btn-primary">Subscribe</button>

@@ -7,7 +7,7 @@ page_type: product
 description: "Talus is a lightweight EDR for Linux: eBPF behavioral ransomware detection with instant response (SIGKILL), ~280k events/sec, seccomp and Landlock self-sandboxing, one static ~2 MB binary, no cloud and no telemetry. $100 per machine per year; $60 from 10 machines."
 source_html: https://hartwell-labs.pl/talus-process-monitor/
 markdown_twin: https://hartwell-labs.pl/talus-process-monitor.md
-last_generated: 2026-12-01
+last_generated: 2026-12-22
 generator: tools/build-ai-pages.py
 ---
 
@@ -26,7 +26,7 @@ generator: tools/build-ai-pages.py
 
 Talus Process Monitor is a lightweight EDR (endpoint detection and response) for Linux servers: it hooks syscall tracepoints in the Linux kernel, scores per-process open-rates in one-second windows and terminates the encryptor with SIGKILL — guardrailed, whitelist-aware, and never at the cost of the host. One static ~2 MB binary. No kernel modules. No telemetry.
 
-[Try 14 days free](mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201) → [Deployment guide](https://hartwell-labs.pl/docs#talus) → [Source ↗](https://github.com/Hartwell-Labs/talus-process-monitor)
+[Try 30 days free](mailto:contact@hartwell-labs.pl?subject=Talus%2030-day%20trial&body=Please%20send%20me%20a%2030-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201) → [Deployment guide](https://hartwell-labs.pl/docs#talus) → [Source ↗](https://github.com/Hartwell-Labs/talus-process-monitor)
 
 Just looking for a lightweight EDR for Linux? Read the one-page explainer with specs, pricing and an honest comparison.
 
@@ -37,7 +37,7 @@ $100 per machine per year · fleet tier from $60 · one key per machine, deliver
 | **~280k** | events per second, single core |
 | **7.6%** | sustained CPU under synthetic load |
 | **<1s** | verdict to SIGKILL, same second |
-| **188** | tests in the CI suite, every push |
+| **213** | tests in the CI suite, every push |
 
 ## Three layers, one binary.
 
@@ -64,6 +64,16 @@ Forward alerts as RFC5424 or CEF, stream raw events to Kafka, persist to ClickHo
 ## From pip to live dashboard.
 
 *Sixty-second start*
+
+⚠ Warning — updating from 0.8.5?
+
+Do not run talus-monitor update --install. The 0.8.5 updater is broken: it calls cosign verify-blob --signature without a certificate/bundle, so it fails even though the release is signed. Replace the binary once manually:
+
+```
+BIN="$(command -v talus-monitor || echo /usr/local/bin/talus-monitor)" curl -fL -o /tmp/talus-monitor https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.9.1/talus-tui chmod +x /tmp/talus-monitor sudo install -m755 /tmp/talus-monitor "$BIN"
+```
+
+After this one-time replace, talus-monitor update --install works normally: 0.9.1 verifies the Sigstore bundle (*.sigstore.json) and offers to install cosign into ~/.local/bin if it is missing. The talus command is the separate Enterprise binary — update it from the Hartwell-Labs/talus-enterprise v0.9.2 release.
 
 ```console
 pip install talus-process-monitor
@@ -313,13 +323,13 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 ### 3. Page structure (in document order)
 
 1. **Header** — sticky, logo (SVG sześciokąt + zygzak sygnału) po lewej, nawigacja pośrodku, przycisk GitHub po prawej.
-   - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/`, `Products` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Catalog` → `https://hartwell-labs.pl/catalog`, `Docs` → `https://hartwell-labs.pl/docs`, `Security` → `https://hartwell-labs.pl/security`, `Company` → `https://hartwell-labs.pl/company`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
+   - Elementy: `Hartwell Labs` → `https://hartwell-labs.pl/`, `Products` → `https://hartwell-labs.pl/products`, `Firmware` → `https://hartwell-labs.pl/firmware`, `Catalog` → `https://hartwell-labs.pl/catalog`, `Docs` → `https://hartwell-labs.pl/docs`, `Security` → `https://hartwell-labs.pl/security`, `Company` → `https://hartwell-labs.pl/company`, `Partners` → `https://partners.hartwell-labs.pl`, `GitHub ↗` → `https://github.com/Hartwell-Labs`
 2. **Hero** — blok `max-width: 760px`, padding `88px 0 72px`.
    - Eyebrow (kicker, `--txt-3`, wersaliki): _Flagship · Rust · eBPF_
    - H1: _Talus — a lightweight EDR for Linux that answers with a kill signal._ (krój 44–68px, `letter-spacing: -.02em`)
    - Lede (`--txt-2`, ~19px): _Talus Process Monitor is a lightweight EDR (endpoint detection and response) for Linux servers: it hooks syscall tracepoints in the Linux kernel, scores per-pro_
    - link: **Read the one-page explainer with specs, pricing and an honest comparison** → `https://hartwell-labs.pl/talus-process-monitor/lightweight-edr.html`
-   - przycisk drugorzędny: **Try 14 days free** → `mailto:metaforicmail@proton.me?subject=Talus%2014-day%20trial&body=Please%20send%20me%20a%2014-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201`
+   - przycisk drugorzędny: **Try 30 days free** → `mailto:contact@hartwell-labs.pl?subject=Talus%2030-day%20trial&body=Please%20send%20me%20a%2030-day%20evaluation%20license%20for%20Talus.%0A%0AMachines:%201`
    - przycisk drugorzędny: **Deployment guide** → `https://hartwell-labs.pl/docs#talus`
    - przycisk drugorzędny: **Source ↗** → `https://github.com/Hartwell-Labs/talus-process-monitor`
    - link: **request a quote by email** → `mailto:contact@hartwell-labs.pl?subject=Talus%20Enterprise%20quote&body=Machines%3A%0AHostnames%2FIP%3A%0AWhat%20you%20want%20detected%3A%0AProcurement%20process%3A%0A`
@@ -327,7 +337,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
    - **~280k** — events per second, single core
    - **7.6%** — sustained CPU under synthetic load
    - **<1s** — verdict to SIGKILL, same second
-   - **188** — tests in the CI suite, every push
+   - **213** — tests in the CI suite, every push
 4. **Sekcja `#capabilities`** — *Three layers, one binary.*
    - Kicker: _What it does_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: 4 kart `.prod` (siatka, obramowanie 1px, `border-radius: 12px`, padding 20/22px, hover = zmiana koloru obramowania + cień)
@@ -358,7 +368,7 @@ Motyw jest **jasny** (białe tło). Uwaga: `<meta name="theme-color">` na stroni
 13. **Sekcja `#newsletter-wrap`** — *Get eBPF & Linux security insights*
    - Kicker: _Email_ (11–12px, wersaliki, `--txt-3`)
    - Zawartość: tekst (1 akapitów)
-14. **Footer** — tło `--bg-subtle`, kolumny: Products, Resources, Company (13 linków), na dobie fine-print z licencją i krajem.
+14. **Footer** — tło `--bg-subtle`, kolumny: Products, Resources, Company (14 linków), na dobie fine-print z licencją i krajem.
 
 ### 4. Interactive elements
 
